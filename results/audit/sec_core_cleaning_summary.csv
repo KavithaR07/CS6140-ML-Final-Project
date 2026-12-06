@@ -1,0 +1,4 @@
+ticker,original_records,invalid_required_removed,invalid_filing_removed,invalid_period_removed,after_cutoff_removed,duplicates_removed,conflicting_records,cleaned_records
+BRK-B,1020,0,0,0,16,0,0,1004
+PEP,746,0,0,0,0,0,0,746
+TSLA,876,0,0,0,0,0,0,876

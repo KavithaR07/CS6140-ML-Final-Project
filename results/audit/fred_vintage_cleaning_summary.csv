@@ -1,0 +1,11 @@
+indicator,original_records,flagged_records,excluded_observation_dates,removed_records,cleaned_records,invalid_dates,invalid_intervals,before_observation,before_archive,after_cutoff,outside_request,duplicate_records,missing_values_retained,revised_observations,status
+BAA10Y,17442,0,0,0,17442,0,0,0,0,0,0,0,721,13,PASS
+DCOILWTICO,17647,1,1,4,17643,0,0,0,0,0,0,0,800,33,PASS
+DFII10,18731,0,0,0,18731,0,0,0,0,0,0,0,763,0,PASS
+DGS10,18734,0,0,0,18734,0,0,0,0,0,0,0,763,3,PASS
+DGS2,18733,0,0,0,18733,0,0,0,0,0,0,0,764,1,PASS
+DTWEXBGS,30712,0,0,0,30712,0,0,0,0,0,0,0,545,5029,PASS
+ICSA,8431,0,0,0,8431,0,0,0,0,0,0,0,2,1115,PASS
+T10Y2Y,17435,0,0,0,17435,0,0,0,0,0,0,0,711,2,PASS
+T10YIE,17433,0,0,0,17433,0,0,0,0,0,0,0,710,2,PASS
+VIXCLS,17450,32,32,53,17397,0,0,0,0,0,0,0,565,9,PASS

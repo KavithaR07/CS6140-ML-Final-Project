@@ -1,0 +1,4 @@
+ticker,missing_required_values,invalid_numeric_values,filing_before_period_end,invalid_reporting_period,missing_duration_start,incorrect_available_date,filings_after_cutoff,invalid_forms,invalid_units,duplicate_records,status
+BRK-B,0,0,0,0,0,0,0,0,0,0,PASS
+PEP,0,0,0,0,0,0,0,0,0,0,PASS
+TSLA,0,0,0,0,0,0,0,0,0,0,PASS

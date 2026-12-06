@@ -1,0 +1,11 @@
+indicator,total_trading_dates,available_dates,unavailable_dates,before_archival_coverage,no_eligible_value,coverage_pct,first_available_date,last_available_date,mean_observation_age,max_observation_age,future_observations,future_vintages,expired_vintages,before_archive_errors,duplicate_dates,incorrect_cutoff,missing_available_values,status
+BAA10Y,4111,3210,901,901,0,78.0832,2014-01-28,2026-10-30,4.85,166.0,0,0,0,0,0,0,0,PASS
+DCOILWTICO,4111,3915,196,196,0,95.2323,2011-04-07,2026-10-30,5.28,33.0,0,0,0,0,0,0,0,PASS
+DFII10,4111,4111,0,0,0,100.0,2010-06-29,2026-10-30,2.1,9.0,0,0,0,0,0,0,0,PASS
+DGS10,4111,4111,0,0,0,100.0,2010-06-29,2026-10-30,2.1,6.0,0,0,0,0,0,0,0,PASS
+DGS2,4111,4111,0,0,0,100.0,2010-06-29,2026-10-30,2.1,6.0,0,0,0,0,0,0,0,PASS
+DTWEXBGS,4111,1946,2165,2165,0,47.3364,2019-02-05,2026-10-30,5.54,11.0,0,0,0,0,0,0,0,PASS
+ICSA,4111,4111,0,0,0,100.0,2010-06-29,2026-10-30,8.86,60.0,0,0,0,0,0,0,0,PASS
+T10Y2Y,4111,3210,901,901,0,78.0832,2014-01-28,2026-10-30,1.11,6.0,0,0,0,0,0,0,0,PASS
+T10YIE,4111,3210,901,901,0,78.0832,2014-01-28,2026-10-30,1.1,6.0,0,0,0,0,0,0,0,PASS
+VIXCLS,4111,4008,103,103,0,97.4945,2010-11-23,2026-10-30,0.81,5.0,0,0,0,0,0,0,0,PASS
