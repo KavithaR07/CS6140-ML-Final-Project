@@ -13,8 +13,17 @@ AUDIT = ROOT / "results" / "audit"
 OUTPUT.mkdir(parents=True, exist_ok=True)
 AUDIT.mkdir(parents=True, exist_ok=True)
 
-START_DATE = pd.Timestamp("2010-06-29")
+# Calendar: S&P 500 trading days from 2005, so the GMM has history back to 2005 and
+# Berkshire and Pepsi aren't cut to Tesla's start. Series stay empty before their first
+# ALFRED vintage (DGS10/DGS2 mid-2005, DFII10 Oct 2005, ICSA 2009, VIX 2010, oil 2011).
+START_DATE = pd.Timestamp("2005-01-03")
 END_DATE = pd.Timestamp("2026-10-30")
+CALENDAR_SOURCE = "GSPC.csv"
+
+# Only observations this close to the cutoff are scanned first. If nothing usable is
+# found in that window, the full history is scanned, so the result is the same as a
+# full scan, just faster on the longer calendar.
+LOOKBACK = np.timedelta64(400, "D")
 
 INDICATORS = [
     "DGS10",
@@ -32,7 +41,7 @@ DERIVED = {
 
 FINAL_INDICATORS = INDICATORS + list(DERIVED)
 
-prices = pd.read_csv(PRICES / "TSLA.csv")
+prices = pd.read_csv(PRICES / CALENDAR_SOURCE)
 
 prices.columns = [
     str(c).strip().lower()
@@ -111,7 +120,7 @@ for indicator in INDICATORS:
     print(f"Loaded {indicator}: {len(df):,} records")
 
 
-def get_snapshot(indicator, as_of):
+def get_snapshot(indicator, as_of, full=False):
 
     data = datasets[indicator]
 
@@ -120,6 +129,11 @@ def get_snapshot(indicator, as_of):
 
     cutoff = as_of.to_datetime64()
 
+    if not full:
+        snapshot = get_snapshot_window(data, indicator, as_of, cutoff)
+        if snapshot:
+            return snapshot
+
     eligible = (
         (data["observation"] <= cutoff) &
         (data["start"] <= cutoff) &
@@ -127,7 +141,23 @@ def get_snapshot(indicator, as_of):
         np.isfinite(data["value"])
     )
 
-    indices = np.flatnonzero(eligible)
+    return collect(data, indicator, as_of, np.flatnonzero(eligible))
+
+
+def get_snapshot_window(data, indicator, as_of, cutoff):
+
+    eligible = (
+        (data["observation"] <= cutoff) &
+        (data["observation"] > cutoff - LOOKBACK) &
+        (data["start"] <= cutoff) &
+        (data["end"] >= cutoff) &
+        np.isfinite(data["value"])
+    )
+
+    return collect(data, indicator, as_of, np.flatnonzero(eligible))
+
+
+def collect(data, indicator, as_of, indices):
 
     snapshot = {}
 
@@ -217,18 +247,24 @@ for index, date in enumerate(calendar):
 
         row[indicator] = np.nan
 
-        common_dates = (
-            snapshots[first].keys() &
-            snapshots[second].keys()
-        )
+        first_snap = snapshots[first]
+        second_snap = snapshots[second]
+
+        common_dates = first_snap.keys() & second_snap.keys()
+
+        if not common_dates and first_snap and second_snap:
+            # No shared date inside the window: fall back to the full history
+            first_snap = get_snapshot(first, as_of, full=True)
+            second_snap = get_snapshot(second, as_of, full=True)
+            common_dates = first_snap.keys() & second_snap.keys()
 
         if not common_dates:
             continue
 
         observation = max(common_dates)
 
-        first_record = snapshots[first][observation]
-        second_record = snapshots[second][observation]
+        first_record = first_snap[observation]
+        second_record = second_snap[observation]
 
         value = round(
             first_record["value"] -
