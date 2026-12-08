@@ -38,6 +38,7 @@ Each observation will represent an individual company on a specific trading day,
 - GitHub repository management and organization.
 - Data collection support.
 - Data Preprocessing and validation
+- Exploratory Data Analysis
 - Random Forest implementation.
 - AdaBoost implementation.
 
