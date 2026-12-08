@@ -71,6 +71,7 @@ Then:
 - **Berkshire's profit margin:** its GAAP net income mostly tracks its stock portfolio since 2018, so profit margin doesn't really measure the business. Keep it, drop it or adjust it, but decide before running so the sets stay frozen, and update `feature_sets.py` if you change it.
 - **Cross-stock ranking:** we'd keep it out of the main results (appendix at most). With 3 stocks, each day's ranking score can only be -1, -0.5, 0.5 or 1.
 - **Your old imports:** your scripts import from `ridge_baseline` and `features`. `ridge_baseline.VARIATIONS` now points at the frozen sets, and `EXCLUDED_FEATURES` isn't needed anymore since those features are gone.
+- **Your scripts won't run as they are:** `MARKET_FEATURES` in `random_forest.py` still lists `baa_spread_chg_21d`, `dollar_chg_21d` and `oil_chg_21d`. Reading rows through `load_dataset()` and taking sets from `FEATURE_SETS` replaces `build_dataset()` and those lists.
 
 ## Good to know
 
