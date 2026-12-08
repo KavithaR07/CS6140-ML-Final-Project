@@ -34,7 +34,8 @@ END_DATE = "2026-10-31"  # last day kept for prices and FRED
 STOCKS = {"BRK-B": 1067983, "PEP": 77476, "TSLA": 1318605}
 
 # Yahoo symbol: file name
-INDEXES = {"^GSPC": "GSPC"}  # S&P 500
+INDEXES = {"^GSPC": "GSPC",  # S&P 500
+           "^VIX": "VIX"}    # VIX close: a market quote known at the close, never revised
 
 FRED_SERIES = [
     "VIXCLS",      # VIX close
@@ -82,7 +83,8 @@ def download_prices(symbol, name):
     result = json.loads(fetch(url, YAHOO_UA))["chart"]["result"][0]
     offset = result["meta"]["gmtoffset"]
     quote = result["indicators"]["quote"][0]
-    adj = result["indicators"]["adjclose"][0]["adjclose"]
+    # Indexes like ^VIX may come without an adjusted close; it equals the close there
+    adj = result["indicators"].get("adjclose", [{"adjclose": quote["close"]}])[0]["adjclose"]
 
     path = os.path.join(RAW, "prices", f"{name}.csv")
     os.makedirs(os.path.dirname(path), exist_ok=True)

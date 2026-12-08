@@ -87,20 +87,24 @@ def strongest(corr, catalog):
     return pd.DataFrame(rows, columns=["group", "role", "feature", "strongest overlap", "overlap"])
 
 
+# Development period only: feature selection never looks at the 2020-2026 evaluation years
+DEV_END = "2019-12-31"
+
 if __name__ == "__main__":
     FIGS.mkdir(parents=True, exist_ok=True)
-    stock = [stock_features(t).loc[lambda f: f.date >= MODEL_START[t]].dropna() for t in ["BRK-B", "PEP", "TSLA"]]
+    stock = [stock_features(t).loc[lambda f: (f.date >= MODEL_START[t]) & (f.date <= DEV_END)].dropna()
+             for t in ["BRK-B", "PEP", "TSLA"]]
     per_stock = {t: f.drop(columns="date").corr(method="spearman").abs() for t, f in zip(["BRK-B", "PEP", "TSLA"], stock)}
     sc = abs_corr(stock)
     n_stock_pool = sum(v[1] == "pool" for v in STOCK_CATALOG.values())
     n_macro_pool = sum(v[1] == "pool" for v in MACRO_CATALOG.values())
     draw(sc, STOCK_CATALOG, FIGS / "feature_overlap_stock.png", "Stock features, grouped by what they capture",
-         f"Overlap averaged over Berkshire, Pepsi and Tesla, 2009 to Oct 2026. Bold = in the {n_stock_pool}-feature pool. "
-         "Values shown where overlap is 0.5 or more.")
-    macro = macro_features().loc[lambda f: f.date >= "2009-01-01"].dropna()
+         f"Overlap averaged over Berkshire, Pepsi and Tesla, 2009 to 2019 (development period). "
+         f"Bold = in the {n_stock_pool}-feature pool. Values shown where overlap is 0.5 or more.")
+    macro = macro_features().loc[lambda f: (f.date >= "2009-01-01") & (f.date <= DEV_END)].dropna()
     mc = abs_corr([macro])
     draw(mc, MACRO_CATALOG, FIGS / "feature_overlap_macro.png", "Macro features, grouped by what they capture",
-         f"Same for every stock, 2009 to Oct 2026. Bold = in the {n_macro_pool}-feature pool. "
+         f"Same for every stock, 2011 to 2019 (development period). Bold = in the {n_macro_pool}-feature pool. "
          "Values shown where overlap is 0.5 or more.")
     pd.set_option("display.width", 200)
     s = strongest(sc, STOCK_CATALOG)

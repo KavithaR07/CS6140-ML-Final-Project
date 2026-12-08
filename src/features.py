@@ -48,13 +48,11 @@ STOCK_CATALOG = {
     "parkinson_vol_21d":    ("Volatility", "held", "21-day vol estimated from high-low ranges"),
     # Attention and activity: how much people are trading and watching
     "volume_vs_20d":        ("Attention", "pool", "Today's volume / prior 20-day average"),
-    "attention":            ("Attention", "pool", "5-day net move z-score + earnings proximity"),
     # Market relationship: how tightly the stock moves with the S&P 500
     "corr_63d":             ("Market link", "pool", "63-day correlation with the S&P 500"),
     "beta_63d":             ("Market link", "held", "63-day beta to the S&P 500"),
     # Calendar and events: scheduled things
     "days_to_next_session": ("Calendar and events", "pool", "Calendar days until the next session (weekend gap)"),
-    "report_before_next_close": ("Calendar and events", "pool", "1 if a report lands before tomorrow's close"),
     "days_since_report":    ("Calendar and events", "pool", "Trading days since the last report"),
     "last_report_reaction": ("Calendar and events", "pool", "Last report-day return / normal volatility (post-earnings drift)"),
     "is_friday":            ("Calendar and events", "held", "1 on Fridays"),
@@ -76,10 +74,11 @@ MACRO_CATALOG = {
     "real_yield_chg_21d":   ("Rates", "held", "10-year real yield change, 21 days"),
     "slope_chg_21d":        ("Rates", "new",  "Curve slope change, 21 days"),
     "inflation_exp_chg_21d": ("Rates", "new", "10-year breakeven inflation change, 21 days"),
-    "baa_spread_chg_21d":   ("Credit", "pool", "Baa spread change, 21 days"),
-    "baa_spread":           ("Credit", "held", "Baa spread level"),
-    "dollar_chg_21d":       ("Economy and costs", "pool", "Dollar index change, 21 days"),
-    "oil_chg_21d":          ("Economy and costs", "pool", "Oil $ change over 21 days / 63-day average price"),
+    # Baa spread and the dollar index were removed: their ALFRED archives start in 2014 and
+    # 2019, so there's no point-in-time record for most of our period.
+    # Oil is held out for the same reason: its archive starts April 2011, and keeping it in
+    # the pool would cut every stock's first rows from 2009 to mid-2011.
+    "oil_chg_21d":          ("Economy and costs", "held", "Oil $ change over 21 days / 63-day average price (ALFRED archive from 2011)"),
     "claims_chg_4w":        ("Economy and costs", "pool", "Jobless claims change, 4 weeks"),
 }
 
@@ -139,19 +138,16 @@ def stock_features(ticker):
     f["parkinson_vol_21d"] = np.sqrt((np.log(h / l) ** 2).rolling(21).mean() / (4 * np.log(2)))
     f["downside_share_63d"] = np.sqrt((r.clip(upper=0) ** 2).rolling(63).mean()) / np.sqrt((r ** 2).rolling(63).mean())
 
-    # Reports: trading days until the next reaction day, and since the last one
+    # Reports: trading days since the last reaction day. Only past reports are used.
+    # (The checkpoint's report_before_next_close and attention used the actual time of the
+    # NEXT report, which may not have been known in advance, so both were removed.)
     react = reaction_days(d.date, ticker)
-    nxt = pd.Series(np.nan, index=d.index)
     last = pd.Series(np.nan, index=d.index)
     for i in react:
-        nxt.loc[:i] = nxt.loc[:i].fillna(i)          # earlier rows: this is their next reaction day
         last.loc[i:] = i                              # later rows: this is their latest one
-    # After the last report inside the data, the next one is past the cutoff: treat it as a quarter away
-    days_until = (nxt - d.index).where(nxt.notna(), 63.0)
     days_since = d.index - last
 
     f["volume_vs_20d"] = v / v.shift(1).rolling(20).mean()
-    f["attention"] = (np.log(c / c.shift(5))).abs() / (sig63 * np.sqrt(5)) + np.exp(-days_until / 5)
     f["up_volume_share_20d"] = (v * (r > 0)).rolling(20).sum() / v.rolling(20).sum()
 
     f["vs_sp500_21d"] = c / c.shift(21) - d.sp500_close / d.sp500_close.shift(21)
@@ -159,7 +155,6 @@ def stock_features(ticker):
     f["corr_63d"] = r.rolling(63).corr(m)
 
     f["days_to_next_session"] = (d.date.shift(-1) - d.date).dt.days
-    f["report_before_next_close"] = (days_until == 1).astype(float)
     f["days_since_report"] = days_since
     z = pd.Series(np.nan, index=d.index)
     for i in react:
@@ -183,10 +178,10 @@ def macro_features(ticker="BRK-B"):
     spx = d.sp500_close
     m = spx.pct_change()
     f = pd.DataFrame({"date": d.date})
-    f["vix"] = d.VIXCLS
-    f["vix_chg_5d"] = d.VIXCLS - d.VIXCLS.shift(5)
+    f["vix"] = d.VIX
+    f["vix_chg_5d"] = d.VIX - d.VIX.shift(5)
     f["sp500_vol_21d"] = m.rolling(21).std()
-    f["vix_minus_realized"] = d.VIXCLS - 100 * np.sqrt(252) * f["sp500_vol_21d"]
+    f["vix_minus_realized"] = d.VIX - 100 * np.sqrt(252) * f["sp500_vol_21d"]
     f["sp500_ret_1d"] = m
     f["sp500_ret_21d"] = spx / spx.shift(21) - 1
     f["sp500_from_52w_high"] = spx / spx.rolling(252).max() - 1
@@ -196,9 +191,6 @@ def macro_features(ticker="BRK-B"):
     f["real_yield_chg_21d"] = d.DFII10 - d.DFII10.shift(21)
     f["slope_chg_21d"] = d.T10Y2Y - d.T10Y2Y.shift(21)
     f["inflation_exp_chg_21d"] = d.T10YIE - d.T10YIE.shift(21)
-    f["baa_spread_chg_21d"] = d.BAA10Y - d.BAA10Y.shift(21)
-    f["baa_spread"] = d.BAA10Y
-    f["dollar_chg_21d"] = d.DTWEXBGS / d.DTWEXBGS.shift(21) - 1
     # WTI went negative in April 2020, so a plain % change breaks; scale the $ change by the 63-day average price
     oil = d.DCOILWTICO
     f["oil_chg_21d"] = (oil - oil.shift(21)) / oil.rolling(63).mean().abs()

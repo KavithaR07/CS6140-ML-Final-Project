@@ -43,27 +43,10 @@ VALIDATION_DAYS = 252
 STOCK_POOL = [k for k, v in STOCK_CATALOG.items() if v[1] == "pool"]
 MACRO_POOL = [k for k, v in MACRO_CATALOG.items() if v[1] == "pool"]
 
-CORE = ["gap_overnight", "ret_days2to5", "vol_21d", "volume_vs_20d", "days_to_next_session", "report_before_next_close"]
-MACRO_MARKET = ["vix", "vix_chg_5d", "vix_minus_realized", "sp500_ret_1d", "sp500_ret_21d", "baa_spread_chg_21d"]
-MACRO_RATES_ECON = ["yield10_chg_21d", "curve_slope", "dollar_chg_21d", "oil_chg_21d", "claims_chg_4w"]
-
-# name: (features, what it tests)
-VARIATIONS = {
-    "V1 price moves (5)":       (["gap_overnight", "ret_intraday", "ret_days2to5", "ret_days6to21", "ret_days22to63"],
-                                 "Do price moves alone say anything?"),
-    "V2 risk and position (5)": (["vol_21d", "vol_5d_vs_63d", "range_today", "from_52w_high", "corr_63d"],
-                                 "Does risk and position say anything?"),
-    "V3 core (6)":              (CORE, "Most independent feature of each type"),
-    "V4 core, attention instead of volume (6)":
-                                ([f if f != "volume_vs_20d" else "attention" for f in CORE], "Volume vs attention head to head"),
-    "V5 core, quarter trend instead of reversal (6)":
-                                ([f if f != "ret_days2to5" else "ret_days22to63" for f in CORE], "Short reversal vs quarter trend"),
-    "V6 core + attention (7)":  (CORE + ["attention"], "Do volume and attention add up?"),
-    "V7 all stock features (17)": (STOCK_POOL, "Does Ridge's penalty cope with everything?"),
-    "M1 core + market macro (12)": (CORE + MACRO_MARKET, "Does market context add to the core?"),
-    "M2 core + rates and economy (11)": (CORE + MACRO_RATES_ECON, "Does the rates/economy context add?"),
-    "M3 core + all macro (17)": (CORE + MACRO_POOL, "Does all macro add?"),
-}
+# The checkpoint's variations now live in src/feature_sets.py (frozen, shared by all models).
+# This name is kept so older imports still work. Note the S1/S2 sets need the SEC columns,
+# which only the shared dataset (src/build_shared_dataset.py) has.
+from feature_sets import FEATURE_SETS as VARIATIONS  # noqa: E402
 
 
 class PercentileClipper(BaseEstimator, TransformerMixin):

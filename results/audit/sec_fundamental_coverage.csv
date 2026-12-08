@@ -1,4 +1,4 @@
 ticker,trading_dates,complete_feature_dates,first_complete_date,last_complete_date,missing_revenue_growth,missing_profit_margin,missing_financial_leverage,missing_days_since_filing,evaluation_dates,evaluation_complete_dates
-BRK-B,4111,4111,2010-06-29,2026-10-30,0,0,0,0,2975,2975
-PEP,4111,4111,2010-06-29,2026-10-30,0,0,0,0,2975,2975
+BRK-B,4738,4194,2010-03-02,2026-10-30,544,544,468,468,2975,2975
+PEP,4738,4199,2010-02-23,2026-10-30,539,539,447,447,2975,2975
 TSLA,4111,3691,2012-02-28,2026-10-30,420,420,285,285,2975,2975

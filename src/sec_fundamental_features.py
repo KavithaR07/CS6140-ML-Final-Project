@@ -17,7 +17,9 @@ for folder in [CLEANED, OUTPUT, AUDIT]:
 
 STOCKS = ["BRK-B", "PEP", "TSLA"]
 
-START_DATE = pd.Timestamp("2010-06-29")
+# Each stock's own trading calendar from 2008 (same start as the modeling tables), so
+# Berkshire and Pepsi aren't cut to Tesla's first trading day (2010-06-29).
+START_DATE = pd.Timestamp("2008-01-02")
 END_DATE = pd.Timestamp("2026-10-30")
 
 REVENUE_TAGS = [
