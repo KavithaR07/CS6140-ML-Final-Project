@@ -66,6 +66,21 @@ Then:
 - `compare(pred_base, pred_regimes)` gives the paired difference between two versions.
 - If an interval includes 0, the difference isn't distinguishable from noise.
 
+## Ridge is done
+
+`src/ridge_baseline.py` now runs on this package, so you can use it as a reference:
+
+- Rows from `load_dataset()`, splits from `walk_forward()`, so training labels stop before Jan 1 of the test year.
+- The alpha search follows the same rule. The rows it fits on have labels known before the 252 validation days start.
+- All 10 frozen sets (S1 and S2 included), the regime versions on V3 and M3, and the 2-regime check on V3.
+- `score_table()` and `compare()` for the block-bootstrap intervals.
+
+Ridge has two extra versions you don't need: `+ regimes x moves` and `+ regimes (2) x moves`. They add each regime probability times the overnight gap and times the days 2-5 return. A plain regime column only shifts Ridge's prediction up or down, and trees find those interactions on their own.
+
+Outputs are in `results/ridge/`: `scores.csv`, `comparisons.csv`, `fits.csv` (alpha per yearly fit) and `coefficients.csv`. `predictions.csv` isn't committed because it's 16 MB. `python src/ridge_baseline.py` recreates it in under 2 minutes.
+
+If you change the SEC set (Berkshire's profit margin), tell me and I'll rerun Ridge so all three models use the same sets.
+
 ## Yours to decide
 
 - **Berkshire's profit margin:** its GAAP net income mostly tracks its stock portfolio since 2018, so profit margin doesn't really measure the business. Keep it, drop it or adjust it, but decide before running so the sets stay frozen, and update `feature_sets.py` if you change it.

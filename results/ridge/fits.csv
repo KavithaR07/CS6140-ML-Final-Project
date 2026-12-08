@@ -1,0 +1,649 @@
+ticker,model,feature_set,version,test_year,train_rows,train_start,train_end,alpha_search_rows,alpha
+BRK-B,ridge,V1 price moves,base,2015,1218,2010-03-02,2014-12-30,965,3162.2776601683795
+BRK-B,ridge,V1 price moves,base,2016,1470,2010-03-02,2015-12-30,1217,316.22776601683796
+BRK-B,ridge,V1 price moves,base,2017,1722,2010-03-02,2016-12-29,1469,316.22776601683796
+BRK-B,ridge,V1 price moves,base,2018,1973,2010-03-02,2017-12-28,1720,10000000.0
+BRK-B,ridge,V1 price moves,base,2019,2224,2010-03-02,2018-12-28,1971,10000.0
+BRK-B,ridge,V1 price moves,base,2020,2476,2010-03-02,2019-12-30,2223,3162.2776601683795
+BRK-B,ridge,V1 price moves,base,2021,2729,2010-03-02,2020-12-30,2476,0.01
+BRK-B,ridge,V1 price moves,base,2022,2981,2010-03-02,2021-12-30,2728,3162.2776601683795
+BRK-B,ridge,V1 price moves,base,2023,3232,2010-03-02,2022-12-29,2979,10000000.0
+BRK-B,ridge,V1 price moves,base,2024,3482,2010-03-02,2023-12-28,3229,3162.2776601683795
+BRK-B,ridge,V1 price moves,base,2025,3734,2010-03-02,2024-12-30,3481,10000000.0
+BRK-B,ridge,V1 price moves,base,2026,3984,2010-03-02,2025-12-30,3731,0.01
+BRK-B,ridge,V2 risk and position,base,2015,1218,2010-03-02,2014-12-30,965,10000.0
+BRK-B,ridge,V2 risk and position,base,2016,1470,2010-03-02,2015-12-30,1217,0.01
+BRK-B,ridge,V2 risk and position,base,2017,1722,2010-03-02,2016-12-29,1469,0.01
+BRK-B,ridge,V2 risk and position,base,2018,1973,2010-03-02,2017-12-28,1720,0.01
+BRK-B,ridge,V2 risk and position,base,2019,2224,2010-03-02,2018-12-28,1971,10000000.0
+BRK-B,ridge,V2 risk and position,base,2020,2476,2010-03-02,2019-12-30,2223,316227.7660168379
+BRK-B,ridge,V2 risk and position,base,2021,2729,2010-03-02,2020-12-30,2476,0.01
+BRK-B,ridge,V2 risk and position,base,2022,2981,2010-03-02,2021-12-30,2728,10000000.0
+BRK-B,ridge,V2 risk and position,base,2023,3232,2010-03-02,2022-12-29,2979,10000000.0
+BRK-B,ridge,V2 risk and position,base,2024,3482,2010-03-02,2023-12-28,3229,3162.2776601683795
+BRK-B,ridge,V2 risk and position,base,2025,3734,2010-03-02,2024-12-30,3481,10000000.0
+BRK-B,ridge,V2 risk and position,base,2026,3984,2010-03-02,2025-12-30,3731,3162.2776601683795
+BRK-B,ridge,V3 core,base,2015,1218,2010-03-02,2014-12-30,965,1000.0
+BRK-B,ridge,V3 core,base,2016,1470,2010-03-02,2015-12-30,1217,316.22776601683796
+BRK-B,ridge,V3 core,base,2017,1722,2010-03-02,2016-12-29,1469,10000.0
+BRK-B,ridge,V3 core,base,2018,1973,2010-03-02,2017-12-28,1720,10000000.0
+BRK-B,ridge,V3 core,base,2019,2224,2010-03-02,2018-12-28,1971,1000.0
+BRK-B,ridge,V3 core,base,2020,2476,2010-03-02,2019-12-30,2223,0.01
+BRK-B,ridge,V3 core,base,2021,2729,2010-03-02,2020-12-30,2476,0.01
+BRK-B,ridge,V3 core,base,2022,2981,2010-03-02,2021-12-30,2728,10000000.0
+BRK-B,ridge,V3 core,base,2023,3232,2010-03-02,2022-12-29,2979,10000000.0
+BRK-B,ridge,V3 core,base,2024,3482,2010-03-02,2023-12-28,3229,10000.0
+BRK-B,ridge,V3 core,base,2025,3734,2010-03-02,2024-12-30,3481,1000.0
+BRK-B,ridge,V3 core,base,2026,3984,2010-03-02,2025-12-30,3731,31622.776601683792
+BRK-B,ridge,"V5 core, quarter trend instead of reversal",base,2015,1218,2010-03-02,2014-12-30,965,0.01
+BRK-B,ridge,"V5 core, quarter trend instead of reversal",base,2016,1470,2010-03-02,2015-12-30,1217,10000000.0
+BRK-B,ridge,"V5 core, quarter trend instead of reversal",base,2017,1722,2010-03-02,2016-12-29,1469,0.01
+BRK-B,ridge,"V5 core, quarter trend instead of reversal",base,2018,1973,2010-03-02,2017-12-28,1720,3162.2776601683795
+BRK-B,ridge,"V5 core, quarter trend instead of reversal",base,2019,2224,2010-03-02,2018-12-28,1971,10000000.0
+BRK-B,ridge,"V5 core, quarter trend instead of reversal",base,2020,2476,2010-03-02,2019-12-30,2223,0.01
+BRK-B,ridge,"V5 core, quarter trend instead of reversal",base,2021,2729,2010-03-02,2020-12-30,2476,0.01
+BRK-B,ridge,"V5 core, quarter trend instead of reversal",base,2022,2981,2010-03-02,2021-12-30,2728,10000000.0
+BRK-B,ridge,"V5 core, quarter trend instead of reversal",base,2023,3232,2010-03-02,2022-12-29,2979,10000000.0
+BRK-B,ridge,"V5 core, quarter trend instead of reversal",base,2024,3482,2010-03-02,2023-12-28,3229,3162.2776601683795
+BRK-B,ridge,"V5 core, quarter trend instead of reversal",base,2025,3734,2010-03-02,2024-12-30,3481,10000.0
+BRK-B,ridge,"V5 core, quarter trend instead of reversal",base,2026,3984,2010-03-02,2025-12-30,3731,10000000.0
+BRK-B,ridge,V7 all stock features,base,2015,1218,2010-03-02,2014-12-30,965,31622.776601683792
+BRK-B,ridge,V7 all stock features,base,2016,1470,2010-03-02,2015-12-30,1217,316.22776601683796
+BRK-B,ridge,V7 all stock features,base,2017,1722,2010-03-02,2016-12-29,1469,1000.0
+BRK-B,ridge,V7 all stock features,base,2018,1973,2010-03-02,2017-12-28,1720,10000000.0
+BRK-B,ridge,V7 all stock features,base,2019,2224,2010-03-02,2018-12-28,1971,31622.776601683792
+BRK-B,ridge,V7 all stock features,base,2020,2476,2010-03-02,2019-12-30,2223,10000.0
+BRK-B,ridge,V7 all stock features,base,2021,2729,2010-03-02,2020-12-30,2476,31.622776601683793
+BRK-B,ridge,V7 all stock features,base,2022,2981,2010-03-02,2021-12-30,2728,3162.2776601683795
+BRK-B,ridge,V7 all stock features,base,2023,3232,2010-03-02,2022-12-29,2979,10000000.0
+BRK-B,ridge,V7 all stock features,base,2024,3482,2010-03-02,2023-12-28,3229,31622.776601683792
+BRK-B,ridge,V7 all stock features,base,2025,3734,2010-03-02,2024-12-30,3481,10000000.0
+BRK-B,ridge,V7 all stock features,base,2026,3984,2010-03-02,2025-12-30,3731,3162.2776601683795
+BRK-B,ridge,M1 core + market macro,base,2015,1218,2010-03-02,2014-12-30,965,10000.0
+BRK-B,ridge,M1 core + market macro,base,2016,1470,2010-03-02,2015-12-30,1217,1000.0
+BRK-B,ridge,M1 core + market macro,base,2017,1722,2010-03-02,2016-12-29,1469,3162.2776601683795
+BRK-B,ridge,M1 core + market macro,base,2018,1973,2010-03-02,2017-12-28,1720,31622.776601683792
+BRK-B,ridge,M1 core + market macro,base,2019,2224,2010-03-02,2018-12-28,1971,316227.7660168379
+BRK-B,ridge,M1 core + market macro,base,2020,2476,2010-03-02,2019-12-30,2223,3162.2776601683795
+BRK-B,ridge,M1 core + market macro,base,2021,2729,2010-03-02,2020-12-30,2476,31.622776601683793
+BRK-B,ridge,M1 core + market macro,base,2022,2981,2010-03-02,2021-12-30,2728,10000.0
+BRK-B,ridge,M1 core + market macro,base,2023,3232,2010-03-02,2022-12-29,2979,10000000.0
+BRK-B,ridge,M1 core + market macro,base,2024,3482,2010-03-02,2023-12-28,3229,10000.0
+BRK-B,ridge,M1 core + market macro,base,2025,3734,2010-03-02,2024-12-30,3481,31622.776601683792
+BRK-B,ridge,M1 core + market macro,base,2026,3984,2010-03-02,2025-12-30,3731,0.01
+BRK-B,ridge,M2 core + rates and economy,base,2015,1218,2010-03-02,2014-12-30,965,3162.2776601683795
+BRK-B,ridge,M2 core + rates and economy,base,2016,1470,2010-03-02,2015-12-30,1217,10000000.0
+BRK-B,ridge,M2 core + rates and economy,base,2017,1722,2010-03-02,2016-12-29,1469,3162.2776601683795
+BRK-B,ridge,M2 core + rates and economy,base,2018,1973,2010-03-02,2017-12-28,1720,3162.2776601683795
+BRK-B,ridge,M2 core + rates and economy,base,2019,2224,2010-03-02,2018-12-28,1971,10000.0
+BRK-B,ridge,M2 core + rates and economy,base,2020,2476,2010-03-02,2019-12-30,2223,316.22776601683796
+BRK-B,ridge,M2 core + rates and economy,base,2021,2729,2010-03-02,2020-12-30,2476,100.0
+BRK-B,ridge,M2 core + rates and economy,base,2022,2981,2010-03-02,2021-12-30,2728,10000000.0
+BRK-B,ridge,M2 core + rates and economy,base,2023,3232,2010-03-02,2022-12-29,2979,10000000.0
+BRK-B,ridge,M2 core + rates and economy,base,2024,3482,2010-03-02,2023-12-28,3229,3162.2776601683795
+BRK-B,ridge,M2 core + rates and economy,base,2025,3734,2010-03-02,2024-12-30,3481,0.01
+BRK-B,ridge,M2 core + rates and economy,base,2026,3984,2010-03-02,2025-12-30,3731,10000.0
+BRK-B,ridge,M3 core + all macro,base,2015,1218,2010-03-02,2014-12-30,965,10000.0
+BRK-B,ridge,M3 core + all macro,base,2016,1470,2010-03-02,2015-12-30,1217,3162.2776601683795
+BRK-B,ridge,M3 core + all macro,base,2017,1722,2010-03-02,2016-12-29,1469,3162.2776601683795
+BRK-B,ridge,M3 core + all macro,base,2018,1973,2010-03-02,2017-12-28,1720,3162.2776601683795
+BRK-B,ridge,M3 core + all macro,base,2019,2224,2010-03-02,2018-12-28,1971,10000000.0
+BRK-B,ridge,M3 core + all macro,base,2020,2476,2010-03-02,2019-12-30,2223,10000.0
+BRK-B,ridge,M3 core + all macro,base,2021,2729,2010-03-02,2020-12-30,2476,100.0
+BRK-B,ridge,M3 core + all macro,base,2022,2981,2010-03-02,2021-12-30,2728,10000.0
+BRK-B,ridge,M3 core + all macro,base,2023,3232,2010-03-02,2022-12-29,2979,10000000.0
+BRK-B,ridge,M3 core + all macro,base,2024,3482,2010-03-02,2023-12-28,3229,10000.0
+BRK-B,ridge,M3 core + all macro,base,2025,3734,2010-03-02,2024-12-30,3481,31622.776601683792
+BRK-B,ridge,M3 core + all macro,base,2026,3984,2010-03-02,2025-12-30,3731,0.01
+BRK-B,ridge,S1 core + SEC,base,2015,1218,2010-03-02,2014-12-30,965,0.01
+BRK-B,ridge,S1 core + SEC,base,2016,1470,2010-03-02,2015-12-30,1217,10000.0
+BRK-B,ridge,S1 core + SEC,base,2017,1722,2010-03-02,2016-12-29,1469,10000000.0
+BRK-B,ridge,S1 core + SEC,base,2018,1973,2010-03-02,2017-12-28,1720,3162.2776601683795
+BRK-B,ridge,S1 core + SEC,base,2019,2224,2010-03-02,2018-12-28,1971,1000.0
+BRK-B,ridge,S1 core + SEC,base,2020,2476,2010-03-02,2019-12-30,2223,31.622776601683793
+BRK-B,ridge,S1 core + SEC,base,2021,2729,2010-03-02,2020-12-30,2476,0.01
+BRK-B,ridge,S1 core + SEC,base,2022,2981,2010-03-02,2021-12-30,2728,3162.2776601683795
+BRK-B,ridge,S1 core + SEC,base,2023,3232,2010-03-02,2022-12-29,2979,10000000.0
+BRK-B,ridge,S1 core + SEC,base,2024,3482,2010-03-02,2023-12-28,3229,100000.0
+BRK-B,ridge,S1 core + SEC,base,2025,3734,2010-03-02,2024-12-30,3481,10000000.0
+BRK-B,ridge,S1 core + SEC,base,2026,3984,2010-03-02,2025-12-30,3731,10000000.0
+BRK-B,ridge,S2 core + all macro + SEC,base,2015,1218,2010-03-02,2014-12-30,965,10000.0
+BRK-B,ridge,S2 core + all macro + SEC,base,2016,1470,2010-03-02,2015-12-30,1217,3162.2776601683795
+BRK-B,ridge,S2 core + all macro + SEC,base,2017,1722,2010-03-02,2016-12-29,1469,3162.2776601683795
+BRK-B,ridge,S2 core + all macro + SEC,base,2018,1973,2010-03-02,2017-12-28,1720,3162.2776601683795
+BRK-B,ridge,S2 core + all macro + SEC,base,2019,2224,2010-03-02,2018-12-28,1971,100000.0
+BRK-B,ridge,S2 core + all macro + SEC,base,2020,2476,2010-03-02,2019-12-30,2223,3162.2776601683795
+BRK-B,ridge,S2 core + all macro + SEC,base,2021,2729,2010-03-02,2020-12-30,2476,0.01
+BRK-B,ridge,S2 core + all macro + SEC,base,2022,2981,2010-03-02,2021-12-30,2728,10000.0
+BRK-B,ridge,S2 core + all macro + SEC,base,2023,3232,2010-03-02,2022-12-29,2979,10000000.0
+BRK-B,ridge,S2 core + all macro + SEC,base,2024,3482,2010-03-02,2023-12-28,3229,10000.0
+BRK-B,ridge,S2 core + all macro + SEC,base,2025,3734,2010-03-02,2024-12-30,3481,100000.0
+BRK-B,ridge,S2 core + all macro + SEC,base,2026,3984,2010-03-02,2025-12-30,3731,0.01
+BRK-B,ridge,V3 core,+ raw inputs,2015,1218,2010-03-02,2014-12-30,965,1000.0
+BRK-B,ridge,V3 core,+ raw inputs,2016,1470,2010-03-02,2015-12-30,1217,316.22776601683796
+BRK-B,ridge,V3 core,+ raw inputs,2017,1722,2010-03-02,2016-12-29,1469,316.22776601683796
+BRK-B,ridge,V3 core,+ raw inputs,2018,1973,2010-03-02,2017-12-28,1720,10000000.0
+BRK-B,ridge,V3 core,+ raw inputs,2019,2224,2010-03-02,2018-12-28,1971,3162.2776601683795
+BRK-B,ridge,V3 core,+ raw inputs,2020,2476,2010-03-02,2019-12-30,2223,3162.2776601683795
+BRK-B,ridge,V3 core,+ raw inputs,2021,2729,2010-03-02,2020-12-30,2476,0.01
+BRK-B,ridge,V3 core,+ raw inputs,2022,2981,2010-03-02,2021-12-30,2728,31622.776601683792
+BRK-B,ridge,V3 core,+ raw inputs,2023,3232,2010-03-02,2022-12-29,2979,10000000.0
+BRK-B,ridge,V3 core,+ raw inputs,2024,3482,2010-03-02,2023-12-28,3229,31622.776601683792
+BRK-B,ridge,V3 core,+ raw inputs,2025,3734,2010-03-02,2024-12-30,3481,31622.776601683792
+BRK-B,ridge,V3 core,+ raw inputs,2026,3984,2010-03-02,2025-12-30,3731,10000.0
+BRK-B,ridge,V3 core,+ regimes,2015,1218,2010-03-02,2014-12-30,965,3162.2776601683795
+BRK-B,ridge,V3 core,+ regimes,2016,1470,2010-03-02,2015-12-30,1217,3162.2776601683795
+BRK-B,ridge,V3 core,+ regimes,2017,1722,2010-03-02,2016-12-29,1469,100000.0
+BRK-B,ridge,V3 core,+ regimes,2018,1973,2010-03-02,2017-12-28,1720,10000000.0
+BRK-B,ridge,V3 core,+ regimes,2019,2224,2010-03-02,2018-12-28,1971,316.22776601683796
+BRK-B,ridge,V3 core,+ regimes,2020,2476,2010-03-02,2019-12-30,2223,100.0
+BRK-B,ridge,V3 core,+ regimes,2021,2729,2010-03-02,2020-12-30,2476,3162.2776601683795
+BRK-B,ridge,V3 core,+ regimes,2022,2981,2010-03-02,2021-12-30,2728,10000000.0
+BRK-B,ridge,V3 core,+ regimes,2023,3232,2010-03-02,2022-12-29,2979,10000000.0
+BRK-B,ridge,V3 core,+ regimes,2024,3482,2010-03-02,2023-12-28,3229,31622.776601683792
+BRK-B,ridge,V3 core,+ regimes,2025,3734,2010-03-02,2024-12-30,3481,0.01
+BRK-B,ridge,V3 core,+ regimes,2026,3984,2010-03-02,2025-12-30,3731,10000000.0
+BRK-B,ridge,V3 core,+ regimes x moves,2015,1218,2010-03-02,2014-12-30,965,3162.2776601683795
+BRK-B,ridge,V3 core,+ regimes x moves,2016,1470,2010-03-02,2015-12-30,1217,31622.776601683792
+BRK-B,ridge,V3 core,+ regimes x moves,2017,1722,2010-03-02,2016-12-29,1469,1000000.0
+BRK-B,ridge,V3 core,+ regimes x moves,2018,1973,2010-03-02,2017-12-28,1720,10000000.0
+BRK-B,ridge,V3 core,+ regimes x moves,2019,2224,2010-03-02,2018-12-28,1971,1000.0
+BRK-B,ridge,V3 core,+ regimes x moves,2020,2476,2010-03-02,2019-12-30,2223,0.01
+BRK-B,ridge,V3 core,+ regimes x moves,2021,2729,2010-03-02,2020-12-30,2476,3162.2776601683795
+BRK-B,ridge,V3 core,+ regimes x moves,2022,2981,2010-03-02,2021-12-30,2728,0.01
+BRK-B,ridge,V3 core,+ regimes x moves,2023,3232,2010-03-02,2022-12-29,2979,10000000.0
+BRK-B,ridge,V3 core,+ regimes x moves,2024,3482,2010-03-02,2023-12-28,3229,31622.776601683792
+BRK-B,ridge,V3 core,+ regimes x moves,2025,3734,2010-03-02,2024-12-30,3481,0.01
+BRK-B,ridge,V3 core,+ regimes x moves,2026,3984,2010-03-02,2025-12-30,3731,10000000.0
+BRK-B,ridge,M3 core + all macro,+ raw inputs,2015,1218,2010-03-02,2014-12-30,965,10000.0
+BRK-B,ridge,M3 core + all macro,+ raw inputs,2016,1470,2010-03-02,2015-12-30,1217,3162.2776601683795
+BRK-B,ridge,M3 core + all macro,+ raw inputs,2017,1722,2010-03-02,2016-12-29,1469,1000.0
+BRK-B,ridge,M3 core + all macro,+ raw inputs,2018,1973,2010-03-02,2017-12-28,1720,3162.2776601683795
+BRK-B,ridge,M3 core + all macro,+ raw inputs,2019,2224,2010-03-02,2018-12-28,1971,1000000.0
+BRK-B,ridge,M3 core + all macro,+ raw inputs,2020,2476,2010-03-02,2019-12-30,2223,10000.0
+BRK-B,ridge,M3 core + all macro,+ raw inputs,2021,2729,2010-03-02,2020-12-30,2476,31.622776601683793
+BRK-B,ridge,M3 core + all macro,+ raw inputs,2022,2981,2010-03-02,2021-12-30,2728,0.01
+BRK-B,ridge,M3 core + all macro,+ raw inputs,2023,3232,2010-03-02,2022-12-29,2979,10000000.0
+BRK-B,ridge,M3 core + all macro,+ raw inputs,2024,3482,2010-03-02,2023-12-28,3229,10000.0
+BRK-B,ridge,M3 core + all macro,+ raw inputs,2025,3734,2010-03-02,2024-12-30,3481,31622.776601683792
+BRK-B,ridge,M3 core + all macro,+ raw inputs,2026,3984,2010-03-02,2025-12-30,3731,0.01
+BRK-B,ridge,M3 core + all macro,+ regimes,2015,1218,2010-03-02,2014-12-30,965,10000.0
+BRK-B,ridge,M3 core + all macro,+ regimes,2016,1470,2010-03-02,2015-12-30,1217,3162.2776601683795
+BRK-B,ridge,M3 core + all macro,+ regimes,2017,1722,2010-03-02,2016-12-29,1469,3162.2776601683795
+BRK-B,ridge,M3 core + all macro,+ regimes,2018,1973,2010-03-02,2017-12-28,1720,3162.2776601683795
+BRK-B,ridge,M3 core + all macro,+ regimes,2019,2224,2010-03-02,2018-12-28,1971,1000000.0
+BRK-B,ridge,M3 core + all macro,+ regimes,2020,2476,2010-03-02,2019-12-30,2223,10000.0
+BRK-B,ridge,M3 core + all macro,+ regimes,2021,2729,2010-03-02,2020-12-30,2476,316.22776601683796
+BRK-B,ridge,M3 core + all macro,+ regimes,2022,2981,2010-03-02,2021-12-30,2728,31622.776601683792
+BRK-B,ridge,M3 core + all macro,+ regimes,2023,3232,2010-03-02,2022-12-29,2979,10000000.0
+BRK-B,ridge,M3 core + all macro,+ regimes,2024,3482,2010-03-02,2023-12-28,3229,10000.0
+BRK-B,ridge,M3 core + all macro,+ regimes,2025,3734,2010-03-02,2024-12-30,3481,10000.0
+BRK-B,ridge,M3 core + all macro,+ regimes,2026,3984,2010-03-02,2025-12-30,3731,316.22776601683796
+BRK-B,ridge,M3 core + all macro,+ regimes x moves,2015,1218,2010-03-02,2014-12-30,965,10000.0
+BRK-B,ridge,M3 core + all macro,+ regimes x moves,2016,1470,2010-03-02,2015-12-30,1217,10000.0
+BRK-B,ridge,M3 core + all macro,+ regimes x moves,2017,1722,2010-03-02,2016-12-29,1469,1000.0
+BRK-B,ridge,M3 core + all macro,+ regimes x moves,2018,1973,2010-03-02,2017-12-28,1720,3162.2776601683795
+BRK-B,ridge,M3 core + all macro,+ regimes x moves,2019,2224,2010-03-02,2018-12-28,1971,31622.776601683792
+BRK-B,ridge,M3 core + all macro,+ regimes x moves,2020,2476,2010-03-02,2019-12-30,2223,10000.0
+BRK-B,ridge,M3 core + all macro,+ regimes x moves,2021,2729,2010-03-02,2020-12-30,2476,316.22776601683796
+BRK-B,ridge,M3 core + all macro,+ regimes x moves,2022,2981,2010-03-02,2021-12-30,2728,10000.0
+BRK-B,ridge,M3 core + all macro,+ regimes x moves,2023,3232,2010-03-02,2022-12-29,2979,10000000.0
+BRK-B,ridge,M3 core + all macro,+ regimes x moves,2024,3482,2010-03-02,2023-12-28,3229,10000.0
+BRK-B,ridge,M3 core + all macro,+ regimes x moves,2025,3734,2010-03-02,2024-12-30,3481,10000.0
+BRK-B,ridge,M3 core + all macro,+ regimes x moves,2026,3984,2010-03-02,2025-12-30,3731,10000.0
+BRK-B,ridge,V3 core,+ regimes (2),2015,1218,2010-03-02,2014-12-30,965,1000.0
+BRK-B,ridge,V3 core,+ regimes (2),2016,1470,2010-03-02,2015-12-30,1217,316.22776601683796
+BRK-B,ridge,V3 core,+ regimes (2),2017,1722,2010-03-02,2016-12-29,1469,3162.2776601683795
+BRK-B,ridge,V3 core,+ regimes (2),2018,1973,2010-03-02,2017-12-28,1720,10000000.0
+BRK-B,ridge,V3 core,+ regimes (2),2019,2224,2010-03-02,2018-12-28,1971,1000.0
+BRK-B,ridge,V3 core,+ regimes (2),2020,2476,2010-03-02,2019-12-30,2223,0.01
+BRK-B,ridge,V3 core,+ regimes (2),2021,2729,2010-03-02,2020-12-30,2476,316.22776601683796
+BRK-B,ridge,V3 core,+ regimes (2),2022,2981,2010-03-02,2021-12-30,2728,10000000.0
+BRK-B,ridge,V3 core,+ regimes (2),2023,3232,2010-03-02,2022-12-29,2979,10000000.0
+BRK-B,ridge,V3 core,+ regimes (2),2024,3482,2010-03-02,2023-12-28,3229,10000000.0
+BRK-B,ridge,V3 core,+ regimes (2),2025,3734,2010-03-02,2024-12-30,3481,0.01
+BRK-B,ridge,V3 core,+ regimes (2),2026,3984,2010-03-02,2025-12-30,3731,31622.776601683792
+BRK-B,ridge,V3 core,+ regimes (2) x moves,2015,1218,2010-03-02,2014-12-30,965,1000.0
+BRK-B,ridge,V3 core,+ regimes (2) x moves,2016,1470,2010-03-02,2015-12-30,1217,1000.0
+BRK-B,ridge,V3 core,+ regimes (2) x moves,2017,1722,2010-03-02,2016-12-29,1469,3162.2776601683795
+BRK-B,ridge,V3 core,+ regimes (2) x moves,2018,1973,2010-03-02,2017-12-28,1720,10000000.0
+BRK-B,ridge,V3 core,+ regimes (2) x moves,2019,2224,2010-03-02,2018-12-28,1971,1000.0
+BRK-B,ridge,V3 core,+ regimes (2) x moves,2020,2476,2010-03-02,2019-12-30,2223,31.622776601683793
+BRK-B,ridge,V3 core,+ regimes (2) x moves,2021,2729,2010-03-02,2020-12-30,2476,0.01
+BRK-B,ridge,V3 core,+ regimes (2) x moves,2022,2981,2010-03-02,2021-12-30,2728,10000000.0
+BRK-B,ridge,V3 core,+ regimes (2) x moves,2023,3232,2010-03-02,2022-12-29,2979,10000000.0
+BRK-B,ridge,V3 core,+ regimes (2) x moves,2024,3482,2010-03-02,2023-12-28,3229,31622.776601683792
+BRK-B,ridge,V3 core,+ regimes (2) x moves,2025,3734,2010-03-02,2024-12-30,3481,0.01
+BRK-B,ridge,V3 core,+ regimes (2) x moves,2026,3984,2010-03-02,2025-12-30,3731,10000000.0
+PEP,ridge,V1 price moves,base,2015,1223,2010-02-23,2014-12-30,970,100.0
+PEP,ridge,V1 price moves,base,2016,1475,2010-02-23,2015-12-30,1222,316.22776601683796
+PEP,ridge,V1 price moves,base,2017,1727,2010-02-23,2016-12-29,1474,3162.2776601683795
+PEP,ridge,V1 price moves,base,2018,1978,2010-02-23,2017-12-28,1725,10000000.0
+PEP,ridge,V1 price moves,base,2019,2229,2010-02-23,2018-12-28,1976,10000000.0
+PEP,ridge,V1 price moves,base,2020,2481,2010-02-23,2019-12-30,2228,0.01
+PEP,ridge,V1 price moves,base,2021,2734,2010-02-23,2020-12-30,2481,0.01
+PEP,ridge,V1 price moves,base,2022,2986,2010-02-23,2021-12-30,2733,1000.0
+PEP,ridge,V1 price moves,base,2023,3237,2010-02-23,2022-12-29,2984,0.01
+PEP,ridge,V1 price moves,base,2024,3487,2010-02-23,2023-12-28,3234,31622.776601683792
+PEP,ridge,V1 price moves,base,2025,3739,2010-02-23,2024-12-30,3486,3162.2776601683795
+PEP,ridge,V1 price moves,base,2026,3989,2010-02-23,2025-12-30,3736,316.22776601683796
+PEP,ridge,V2 risk and position,base,2015,1223,2010-02-23,2014-12-30,970,10000000.0
+PEP,ridge,V2 risk and position,base,2016,1475,2010-02-23,2015-12-30,1222,0.01
+PEP,ridge,V2 risk and position,base,2017,1727,2010-02-23,2016-12-29,1474,0.01
+PEP,ridge,V2 risk and position,base,2018,1978,2010-02-23,2017-12-28,1725,1000.0
+PEP,ridge,V2 risk and position,base,2019,2229,2010-02-23,2018-12-28,1976,10000000.0
+PEP,ridge,V2 risk and position,base,2020,2481,2010-02-23,2019-12-30,2228,3162.2776601683795
+PEP,ridge,V2 risk and position,base,2021,2734,2010-02-23,2020-12-30,2481,0.01
+PEP,ridge,V2 risk and position,base,2022,2986,2010-02-23,2021-12-30,2733,3162.2776601683795
+PEP,ridge,V2 risk and position,base,2023,3237,2010-02-23,2022-12-29,2984,0.01
+PEP,ridge,V2 risk and position,base,2024,3487,2010-02-23,2023-12-28,3234,1000000.0
+PEP,ridge,V2 risk and position,base,2025,3739,2010-02-23,2024-12-30,3486,100000.0
+PEP,ridge,V2 risk and position,base,2026,3989,2010-02-23,2025-12-30,3736,100000.0
+PEP,ridge,V3 core,base,2015,1223,2010-02-23,2014-12-30,970,0.01
+PEP,ridge,V3 core,base,2016,1475,2010-02-23,2015-12-30,1222,0.01
+PEP,ridge,V3 core,base,2017,1727,2010-02-23,2016-12-29,1474,10000000.0
+PEP,ridge,V3 core,base,2018,1978,2010-02-23,2017-12-28,1725,10000000.0
+PEP,ridge,V3 core,base,2019,2229,2010-02-23,2018-12-28,1976,10000000.0
+PEP,ridge,V3 core,base,2020,2481,2010-02-23,2019-12-30,2228,10000000.0
+PEP,ridge,V3 core,base,2021,2734,2010-02-23,2020-12-30,2481,0.01
+PEP,ridge,V3 core,base,2022,2986,2010-02-23,2021-12-30,2733,3162.2776601683795
+PEP,ridge,V3 core,base,2023,3237,2010-02-23,2022-12-29,2984,10000000.0
+PEP,ridge,V3 core,base,2024,3487,2010-02-23,2023-12-28,3234,10000000.0
+PEP,ridge,V3 core,base,2025,3739,2010-02-23,2024-12-30,3486,10000.0
+PEP,ridge,V3 core,base,2026,3989,2010-02-23,2025-12-30,3736,1000.0
+PEP,ridge,"V5 core, quarter trend instead of reversal",base,2015,1223,2010-02-23,2014-12-30,970,10000000.0
+PEP,ridge,"V5 core, quarter trend instead of reversal",base,2016,1475,2010-02-23,2015-12-30,1222,0.01
+PEP,ridge,"V5 core, quarter trend instead of reversal",base,2017,1727,2010-02-23,2016-12-29,1474,0.01
+PEP,ridge,"V5 core, quarter trend instead of reversal",base,2018,1978,2010-02-23,2017-12-28,1725,10000000.0
+PEP,ridge,"V5 core, quarter trend instead of reversal",base,2019,2229,2010-02-23,2018-12-28,1976,10000000.0
+PEP,ridge,"V5 core, quarter trend instead of reversal",base,2020,2481,2010-02-23,2019-12-30,2228,10000000.0
+PEP,ridge,"V5 core, quarter trend instead of reversal",base,2021,2734,2010-02-23,2020-12-30,2481,0.01
+PEP,ridge,"V5 core, quarter trend instead of reversal",base,2022,2986,2010-02-23,2021-12-30,2733,0.01
+PEP,ridge,"V5 core, quarter trend instead of reversal",base,2023,3237,2010-02-23,2022-12-29,2984,10000000.0
+PEP,ridge,"V5 core, quarter trend instead of reversal",base,2024,3487,2010-02-23,2023-12-28,3234,10000.0
+PEP,ridge,"V5 core, quarter trend instead of reversal",base,2025,3739,2010-02-23,2024-12-30,3486,0.01
+PEP,ridge,"V5 core, quarter trend instead of reversal",base,2026,3989,2010-02-23,2025-12-30,3736,0.01
+PEP,ridge,V7 all stock features,base,2015,1223,2010-02-23,2014-12-30,970,1000.0
+PEP,ridge,V7 all stock features,base,2016,1475,2010-02-23,2015-12-30,1222,100.0
+PEP,ridge,V7 all stock features,base,2017,1727,2010-02-23,2016-12-29,1474,1000.0
+PEP,ridge,V7 all stock features,base,2018,1978,2010-02-23,2017-12-28,1725,10000000.0
+PEP,ridge,V7 all stock features,base,2019,2229,2010-02-23,2018-12-28,1976,10000000.0
+PEP,ridge,V7 all stock features,base,2020,2481,2010-02-23,2019-12-30,2228,10000.0
+PEP,ridge,V7 all stock features,base,2021,2734,2010-02-23,2020-12-30,2481,0.01
+PEP,ridge,V7 all stock features,base,2022,2986,2010-02-23,2021-12-30,2733,10000.0
+PEP,ridge,V7 all stock features,base,2023,3237,2010-02-23,2022-12-29,2984,0.01
+PEP,ridge,V7 all stock features,base,2024,3487,2010-02-23,2023-12-28,3234,316227.7660168379
+PEP,ridge,V7 all stock features,base,2025,3739,2010-02-23,2024-12-30,3486,10000.0
+PEP,ridge,V7 all stock features,base,2026,3989,2010-02-23,2025-12-30,3736,316.22776601683796
+PEP,ridge,M1 core + market macro,base,2015,1223,2010-02-23,2014-12-30,970,31622.776601683792
+PEP,ridge,M1 core + market macro,base,2016,1475,2010-02-23,2015-12-30,1222,316.22776601683796
+PEP,ridge,M1 core + market macro,base,2017,1727,2010-02-23,2016-12-29,1474,10000.0
+PEP,ridge,M1 core + market macro,base,2018,1978,2010-02-23,2017-12-28,1725,10000000.0
+PEP,ridge,M1 core + market macro,base,2019,2229,2010-02-23,2018-12-28,1976,10000000.0
+PEP,ridge,M1 core + market macro,base,2020,2481,2010-02-23,2019-12-30,2228,3162.2776601683795
+PEP,ridge,M1 core + market macro,base,2021,2734,2010-02-23,2020-12-30,2481,3162.2776601683795
+PEP,ridge,M1 core + market macro,base,2022,2986,2010-02-23,2021-12-30,2733,1000.0
+PEP,ridge,M1 core + market macro,base,2023,3237,2010-02-23,2022-12-29,2984,0.01
+PEP,ridge,M1 core + market macro,base,2024,3487,2010-02-23,2023-12-28,3234,10000.0
+PEP,ridge,M1 core + market macro,base,2025,3739,2010-02-23,2024-12-30,3486,10000000.0
+PEP,ridge,M1 core + market macro,base,2026,3989,2010-02-23,2025-12-30,3736,10000000.0
+PEP,ridge,M2 core + rates and economy,base,2015,1223,2010-02-23,2014-12-30,970,316.22776601683796
+PEP,ridge,M2 core + rates and economy,base,2016,1475,2010-02-23,2015-12-30,1222,3162.2776601683795
+PEP,ridge,M2 core + rates and economy,base,2017,1727,2010-02-23,2016-12-29,1474,10000000.0
+PEP,ridge,M2 core + rates and economy,base,2018,1978,2010-02-23,2017-12-28,1725,10000000.0
+PEP,ridge,M2 core + rates and economy,base,2019,2229,2010-02-23,2018-12-28,1976,10000000.0
+PEP,ridge,M2 core + rates and economy,base,2020,2481,2010-02-23,2019-12-30,2228,100000.0
+PEP,ridge,M2 core + rates and economy,base,2021,2734,2010-02-23,2020-12-30,2481,0.01
+PEP,ridge,M2 core + rates and economy,base,2022,2986,2010-02-23,2021-12-30,2733,10000000.0
+PEP,ridge,M2 core + rates and economy,base,2023,3237,2010-02-23,2022-12-29,2984,10000000.0
+PEP,ridge,M2 core + rates and economy,base,2024,3487,2010-02-23,2023-12-28,3234,100000.0
+PEP,ridge,M2 core + rates and economy,base,2025,3739,2010-02-23,2024-12-30,3486,10000000.0
+PEP,ridge,M2 core + rates and economy,base,2026,3989,2010-02-23,2025-12-30,3736,3162.2776601683795
+PEP,ridge,M3 core + all macro,base,2015,1223,2010-02-23,2014-12-30,970,10000.0
+PEP,ridge,M3 core + all macro,base,2016,1475,2010-02-23,2015-12-30,1222,3162.2776601683795
+PEP,ridge,M3 core + all macro,base,2017,1727,2010-02-23,2016-12-29,1474,31622.776601683792
+PEP,ridge,M3 core + all macro,base,2018,1978,2010-02-23,2017-12-28,1725,10000000.0
+PEP,ridge,M3 core + all macro,base,2019,2229,2010-02-23,2018-12-28,1976,10000000.0
+PEP,ridge,M3 core + all macro,base,2020,2481,2010-02-23,2019-12-30,2228,3162.2776601683795
+PEP,ridge,M3 core + all macro,base,2021,2734,2010-02-23,2020-12-30,2481,3162.2776601683795
+PEP,ridge,M3 core + all macro,base,2022,2986,2010-02-23,2021-12-30,2733,3162.2776601683795
+PEP,ridge,M3 core + all macro,base,2023,3237,2010-02-23,2022-12-29,2984,0.01
+PEP,ridge,M3 core + all macro,base,2024,3487,2010-02-23,2023-12-28,3234,3162.2776601683795
+PEP,ridge,M3 core + all macro,base,2025,3739,2010-02-23,2024-12-30,3486,10000000.0
+PEP,ridge,M3 core + all macro,base,2026,3989,2010-02-23,2025-12-30,3736,10000000.0
+PEP,ridge,S1 core + SEC,base,2015,1223,2010-02-23,2014-12-30,970,0.01
+PEP,ridge,S1 core + SEC,base,2016,1475,2010-02-23,2015-12-30,1222,0.01
+PEP,ridge,S1 core + SEC,base,2017,1727,2010-02-23,2016-12-29,1474,10000000.0
+PEP,ridge,S1 core + SEC,base,2018,1978,2010-02-23,2017-12-28,1725,10000000.0
+PEP,ridge,S1 core + SEC,base,2019,2229,2010-02-23,2018-12-28,1976,10000000.0
+PEP,ridge,S1 core + SEC,base,2020,2481,2010-02-23,2019-12-30,2228,10000000.0
+PEP,ridge,S1 core + SEC,base,2021,2734,2010-02-23,2020-12-30,2481,0.01
+PEP,ridge,S1 core + SEC,base,2022,2986,2010-02-23,2021-12-30,2733,10000.0
+PEP,ridge,S1 core + SEC,base,2023,3237,2010-02-23,2022-12-29,2984,10000000.0
+PEP,ridge,S1 core + SEC,base,2024,3487,2010-02-23,2023-12-28,3234,10000000.0
+PEP,ridge,S1 core + SEC,base,2025,3739,2010-02-23,2024-12-30,3486,3162.2776601683795
+PEP,ridge,S1 core + SEC,base,2026,3989,2010-02-23,2025-12-30,3736,1000.0
+PEP,ridge,S2 core + all macro + SEC,base,2015,1223,2010-02-23,2014-12-30,970,10000.0
+PEP,ridge,S2 core + all macro + SEC,base,2016,1475,2010-02-23,2015-12-30,1222,3162.2776601683795
+PEP,ridge,S2 core + all macro + SEC,base,2017,1727,2010-02-23,2016-12-29,1474,10000.0
+PEP,ridge,S2 core + all macro + SEC,base,2018,1978,2010-02-23,2017-12-28,1725,10000000.0
+PEP,ridge,S2 core + all macro + SEC,base,2019,2229,2010-02-23,2018-12-28,1976,10000000.0
+PEP,ridge,S2 core + all macro + SEC,base,2020,2481,2010-02-23,2019-12-30,2228,10000.0
+PEP,ridge,S2 core + all macro + SEC,base,2021,2734,2010-02-23,2020-12-30,2481,3162.2776601683795
+PEP,ridge,S2 core + all macro + SEC,base,2022,2986,2010-02-23,2021-12-30,2733,3162.2776601683795
+PEP,ridge,S2 core + all macro + SEC,base,2023,3237,2010-02-23,2022-12-29,2984,0.01
+PEP,ridge,S2 core + all macro + SEC,base,2024,3487,2010-02-23,2023-12-28,3234,3162.2776601683795
+PEP,ridge,S2 core + all macro + SEC,base,2025,3739,2010-02-23,2024-12-30,3486,10000000.0
+PEP,ridge,S2 core + all macro + SEC,base,2026,3989,2010-02-23,2025-12-30,3736,10000000.0
+PEP,ridge,V3 core,+ raw inputs,2015,1223,2010-02-23,2014-12-30,970,1000.0
+PEP,ridge,V3 core,+ raw inputs,2016,1475,2010-02-23,2015-12-30,1222,316.22776601683796
+PEP,ridge,V3 core,+ raw inputs,2017,1727,2010-02-23,2016-12-29,1474,10000.0
+PEP,ridge,V3 core,+ raw inputs,2018,1978,2010-02-23,2017-12-28,1725,10000000.0
+PEP,ridge,V3 core,+ raw inputs,2019,2229,2010-02-23,2018-12-28,1976,10000000.0
+PEP,ridge,V3 core,+ raw inputs,2020,2481,2010-02-23,2019-12-30,2228,100000.0
+PEP,ridge,V3 core,+ raw inputs,2021,2734,2010-02-23,2020-12-30,2481,0.01
+PEP,ridge,V3 core,+ raw inputs,2022,2986,2010-02-23,2021-12-30,2733,0.01
+PEP,ridge,V3 core,+ raw inputs,2023,3237,2010-02-23,2022-12-29,2984,31622.776601683792
+PEP,ridge,V3 core,+ raw inputs,2024,3487,2010-02-23,2023-12-28,3234,31622.776601683792
+PEP,ridge,V3 core,+ raw inputs,2025,3739,2010-02-23,2024-12-30,3486,1000.0
+PEP,ridge,V3 core,+ raw inputs,2026,3989,2010-02-23,2025-12-30,3736,10000000.0
+PEP,ridge,V3 core,+ regimes,2015,1223,2010-02-23,2014-12-30,970,316.22776601683796
+PEP,ridge,V3 core,+ regimes,2016,1475,2010-02-23,2015-12-30,1222,0.01
+PEP,ridge,V3 core,+ regimes,2017,1727,2010-02-23,2016-12-29,1474,10000000.0
+PEP,ridge,V3 core,+ regimes,2018,1978,2010-02-23,2017-12-28,1725,10000000.0
+PEP,ridge,V3 core,+ regimes,2019,2229,2010-02-23,2018-12-28,1976,10000000.0
+PEP,ridge,V3 core,+ regimes,2020,2481,2010-02-23,2019-12-30,2228,10000000.0
+PEP,ridge,V3 core,+ regimes,2021,2734,2010-02-23,2020-12-30,2481,316.22776601683796
+PEP,ridge,V3 core,+ regimes,2022,2986,2010-02-23,2021-12-30,2733,3162.2776601683795
+PEP,ridge,V3 core,+ regimes,2023,3237,2010-02-23,2022-12-29,2984,10000000.0
+PEP,ridge,V3 core,+ regimes,2024,3487,2010-02-23,2023-12-28,3234,10000000.0
+PEP,ridge,V3 core,+ regimes,2025,3739,2010-02-23,2024-12-30,3486,0.01
+PEP,ridge,V3 core,+ regimes,2026,3989,2010-02-23,2025-12-30,3736,10000000.0
+PEP,ridge,V3 core,+ regimes x moves,2015,1223,2010-02-23,2014-12-30,970,1000.0
+PEP,ridge,V3 core,+ regimes x moves,2016,1475,2010-02-23,2015-12-30,1222,1000.0
+PEP,ridge,V3 core,+ regimes x moves,2017,1727,2010-02-23,2016-12-29,1474,10000000.0
+PEP,ridge,V3 core,+ regimes x moves,2018,1978,2010-02-23,2017-12-28,1725,10000000.0
+PEP,ridge,V3 core,+ regimes x moves,2019,2229,2010-02-23,2018-12-28,1976,10000000.0
+PEP,ridge,V3 core,+ regimes x moves,2020,2481,2010-02-23,2019-12-30,2228,10000000.0
+PEP,ridge,V3 core,+ regimes x moves,2021,2734,2010-02-23,2020-12-30,2481,31622.776601683792
+PEP,ridge,V3 core,+ regimes x moves,2022,2986,2010-02-23,2021-12-30,2733,10000000.0
+PEP,ridge,V3 core,+ regimes x moves,2023,3237,2010-02-23,2022-12-29,2984,0.01
+PEP,ridge,V3 core,+ regimes x moves,2024,3487,2010-02-23,2023-12-28,3234,10000000.0
+PEP,ridge,V3 core,+ regimes x moves,2025,3739,2010-02-23,2024-12-30,3486,0.01
+PEP,ridge,V3 core,+ regimes x moves,2026,3989,2010-02-23,2025-12-30,3736,10000000.0
+PEP,ridge,M3 core + all macro,+ raw inputs,2015,1223,2010-02-23,2014-12-30,970,10000.0
+PEP,ridge,M3 core + all macro,+ raw inputs,2016,1475,2010-02-23,2015-12-30,1222,3162.2776601683795
+PEP,ridge,M3 core + all macro,+ raw inputs,2017,1727,2010-02-23,2016-12-29,1474,10000.0
+PEP,ridge,M3 core + all macro,+ raw inputs,2018,1978,2010-02-23,2017-12-28,1725,10000000.0
+PEP,ridge,M3 core + all macro,+ raw inputs,2019,2229,2010-02-23,2018-12-28,1976,10000000.0
+PEP,ridge,M3 core + all macro,+ raw inputs,2020,2481,2010-02-23,2019-12-30,2228,3162.2776601683795
+PEP,ridge,M3 core + all macro,+ raw inputs,2021,2734,2010-02-23,2020-12-30,2481,0.01
+PEP,ridge,M3 core + all macro,+ raw inputs,2022,2986,2010-02-23,2021-12-30,2733,3162.2776601683795
+PEP,ridge,M3 core + all macro,+ raw inputs,2023,3237,2010-02-23,2022-12-29,2984,0.01
+PEP,ridge,M3 core + all macro,+ raw inputs,2024,3487,2010-02-23,2023-12-28,3234,3162.2776601683795
+PEP,ridge,M3 core + all macro,+ raw inputs,2025,3739,2010-02-23,2024-12-30,3486,10000000.0
+PEP,ridge,M3 core + all macro,+ raw inputs,2026,3989,2010-02-23,2025-12-30,3736,10000000.0
+PEP,ridge,M3 core + all macro,+ regimes,2015,1223,2010-02-23,2014-12-30,970,10000.0
+PEP,ridge,M3 core + all macro,+ regimes,2016,1475,2010-02-23,2015-12-30,1222,3162.2776601683795
+PEP,ridge,M3 core + all macro,+ regimes,2017,1727,2010-02-23,2016-12-29,1474,10000.0
+PEP,ridge,M3 core + all macro,+ regimes,2018,1978,2010-02-23,2017-12-28,1725,10000000.0
+PEP,ridge,M3 core + all macro,+ regimes,2019,2229,2010-02-23,2018-12-28,1976,10000000.0
+PEP,ridge,M3 core + all macro,+ regimes,2020,2481,2010-02-23,2019-12-30,2228,3162.2776601683795
+PEP,ridge,M3 core + all macro,+ regimes,2021,2734,2010-02-23,2020-12-30,2481,3162.2776601683795
+PEP,ridge,M3 core + all macro,+ regimes,2022,2986,2010-02-23,2021-12-30,2733,3162.2776601683795
+PEP,ridge,M3 core + all macro,+ regimes,2023,3237,2010-02-23,2022-12-29,2984,0.01
+PEP,ridge,M3 core + all macro,+ regimes,2024,3487,2010-02-23,2023-12-28,3234,3162.2776601683795
+PEP,ridge,M3 core + all macro,+ regimes,2025,3739,2010-02-23,2024-12-30,3486,10000000.0
+PEP,ridge,M3 core + all macro,+ regimes,2026,3989,2010-02-23,2025-12-30,3736,10000000.0
+PEP,ridge,M3 core + all macro,+ regimes x moves,2015,1223,2010-02-23,2014-12-30,970,3162.2776601683795
+PEP,ridge,M3 core + all macro,+ regimes x moves,2016,1475,2010-02-23,2015-12-30,1222,3162.2776601683795
+PEP,ridge,M3 core + all macro,+ regimes x moves,2017,1727,2010-02-23,2016-12-29,1474,10000000.0
+PEP,ridge,M3 core + all macro,+ regimes x moves,2018,1978,2010-02-23,2017-12-28,1725,10000000.0
+PEP,ridge,M3 core + all macro,+ regimes x moves,2019,2229,2010-02-23,2018-12-28,1976,10000000.0
+PEP,ridge,M3 core + all macro,+ regimes x moves,2020,2481,2010-02-23,2019-12-30,2228,3162.2776601683795
+PEP,ridge,M3 core + all macro,+ regimes x moves,2021,2734,2010-02-23,2020-12-30,2481,10000.0
+PEP,ridge,M3 core + all macro,+ regimes x moves,2022,2986,2010-02-23,2021-12-30,2733,31622.776601683792
+PEP,ridge,M3 core + all macro,+ regimes x moves,2023,3237,2010-02-23,2022-12-29,2984,0.01
+PEP,ridge,M3 core + all macro,+ regimes x moves,2024,3487,2010-02-23,2023-12-28,3234,10000000.0
+PEP,ridge,M3 core + all macro,+ regimes x moves,2025,3739,2010-02-23,2024-12-30,3486,10000000.0
+PEP,ridge,M3 core + all macro,+ regimes x moves,2026,3989,2010-02-23,2025-12-30,3736,10000000.0
+PEP,ridge,V3 core,+ regimes (2),2015,1223,2010-02-23,2014-12-30,970,0.01
+PEP,ridge,V3 core,+ regimes (2),2016,1475,2010-02-23,2015-12-30,1222,0.01
+PEP,ridge,V3 core,+ regimes (2),2017,1727,2010-02-23,2016-12-29,1474,10000000.0
+PEP,ridge,V3 core,+ regimes (2),2018,1978,2010-02-23,2017-12-28,1725,10000000.0
+PEP,ridge,V3 core,+ regimes (2),2019,2229,2010-02-23,2018-12-28,1976,10000000.0
+PEP,ridge,V3 core,+ regimes (2),2020,2481,2010-02-23,2019-12-30,2228,10000000.0
+PEP,ridge,V3 core,+ regimes (2),2021,2734,2010-02-23,2020-12-30,2481,1000.0
+PEP,ridge,V3 core,+ regimes (2),2022,2986,2010-02-23,2021-12-30,2733,3162.2776601683795
+PEP,ridge,V3 core,+ regimes (2),2023,3237,2010-02-23,2022-12-29,2984,100000.0
+PEP,ridge,V3 core,+ regimes (2),2024,3487,2010-02-23,2023-12-28,3234,10000000.0
+PEP,ridge,V3 core,+ regimes (2),2025,3739,2010-02-23,2024-12-30,3486,1000.0
+PEP,ridge,V3 core,+ regimes (2),2026,3989,2010-02-23,2025-12-30,3736,10000000.0
+PEP,ridge,V3 core,+ regimes (2) x moves,2015,1223,2010-02-23,2014-12-30,970,3.1622776601683795
+PEP,ridge,V3 core,+ regimes (2) x moves,2016,1475,2010-02-23,2015-12-30,1222,1000.0
+PEP,ridge,V3 core,+ regimes (2) x moves,2017,1727,2010-02-23,2016-12-29,1474,10000000.0
+PEP,ridge,V3 core,+ regimes (2) x moves,2018,1978,2010-02-23,2017-12-28,1725,10000000.0
+PEP,ridge,V3 core,+ regimes (2) x moves,2019,2229,2010-02-23,2018-12-28,1976,10000000.0
+PEP,ridge,V3 core,+ regimes (2) x moves,2020,2481,2010-02-23,2019-12-30,2228,10000000.0
+PEP,ridge,V3 core,+ regimes (2) x moves,2021,2734,2010-02-23,2020-12-30,2481,3162.2776601683795
+PEP,ridge,V3 core,+ regimes (2) x moves,2022,2986,2010-02-23,2021-12-30,2733,31622.776601683792
+PEP,ridge,V3 core,+ regimes (2) x moves,2023,3237,2010-02-23,2022-12-29,2984,10000000.0
+PEP,ridge,V3 core,+ regimes (2) x moves,2024,3487,2010-02-23,2023-12-28,3234,10000000.0
+PEP,ridge,V3 core,+ regimes (2) x moves,2025,3739,2010-02-23,2024-12-30,3486,0.01
+PEP,ridge,V3 core,+ regimes (2) x moves,2026,3989,2010-02-23,2025-12-30,3736,0.01
+TSLA,ridge,V1 price moves,base,2015,715,2012-02-28,2014-12-30,462,10000000.0
+TSLA,ridge,V1 price moves,base,2016,967,2012-02-28,2015-12-30,714,0.01
+TSLA,ridge,V1 price moves,base,2017,1219,2012-02-28,2016-12-29,966,3162.2776601683795
+TSLA,ridge,V1 price moves,base,2018,1470,2012-02-28,2017-12-28,1217,10000000.0
+TSLA,ridge,V1 price moves,base,2019,1721,2012-02-28,2018-12-28,1468,10000000.0
+TSLA,ridge,V1 price moves,base,2020,1973,2012-02-28,2019-12-30,1720,0.01
+TSLA,ridge,V1 price moves,base,2021,2226,2012-02-28,2020-12-30,1973,1000.0
+TSLA,ridge,V1 price moves,base,2022,2478,2012-02-28,2021-12-30,2225,10000000.0
+TSLA,ridge,V1 price moves,base,2023,2729,2012-02-28,2022-12-29,2476,0.01
+TSLA,ridge,V1 price moves,base,2024,2979,2012-02-28,2023-12-28,2726,10000000.0
+TSLA,ridge,V1 price moves,base,2025,3231,2012-02-28,2024-12-30,2978,10000000.0
+TSLA,ridge,V1 price moves,base,2026,3481,2012-02-28,2025-12-30,3228,10000000.0
+TSLA,ridge,V2 risk and position,base,2015,715,2012-02-28,2014-12-30,462,3162.2776601683795
+TSLA,ridge,V2 risk and position,base,2016,967,2012-02-28,2015-12-30,714,316.22776601683796
+TSLA,ridge,V2 risk and position,base,2017,1219,2012-02-28,2016-12-29,966,1000.0
+TSLA,ridge,V2 risk and position,base,2018,1470,2012-02-28,2017-12-28,1217,3162.2776601683795
+TSLA,ridge,V2 risk and position,base,2019,1721,2012-02-28,2018-12-28,1468,1000.0
+TSLA,ridge,V2 risk and position,base,2020,1973,2012-02-28,2019-12-30,1720,10000000.0
+TSLA,ridge,V2 risk and position,base,2021,2226,2012-02-28,2020-12-30,1973,10000.0
+TSLA,ridge,V2 risk and position,base,2022,2478,2012-02-28,2021-12-30,2225,10000000.0
+TSLA,ridge,V2 risk and position,base,2023,2729,2012-02-28,2022-12-29,2476,10000000.0
+TSLA,ridge,V2 risk and position,base,2024,2979,2012-02-28,2023-12-28,2726,0.01
+TSLA,ridge,V2 risk and position,base,2025,3231,2012-02-28,2024-12-30,2978,316.22776601683796
+TSLA,ridge,V2 risk and position,base,2026,3481,2012-02-28,2025-12-30,3228,0.01
+TSLA,ridge,V3 core,base,2015,715,2012-02-28,2014-12-30,462,31622.776601683792
+TSLA,ridge,V3 core,base,2016,967,2012-02-28,2015-12-30,714,1000.0
+TSLA,ridge,V3 core,base,2017,1219,2012-02-28,2016-12-29,966,0.01
+TSLA,ridge,V3 core,base,2018,1470,2012-02-28,2017-12-28,1217,10000000.0
+TSLA,ridge,V3 core,base,2019,1721,2012-02-28,2018-12-28,1468,10000000.0
+TSLA,ridge,V3 core,base,2020,1973,2012-02-28,2019-12-30,1720,3162.2776601683795
+TSLA,ridge,V3 core,base,2021,2226,2012-02-28,2020-12-30,1973,0.01
+TSLA,ridge,V3 core,base,2022,2478,2012-02-28,2021-12-30,2225,3162.2776601683795
+TSLA,ridge,V3 core,base,2023,2729,2012-02-28,2022-12-29,2476,10000000.0
+TSLA,ridge,V3 core,base,2024,2979,2012-02-28,2023-12-28,2726,0.01
+TSLA,ridge,V3 core,base,2025,3231,2012-02-28,2024-12-30,2978,0.01
+TSLA,ridge,V3 core,base,2026,3481,2012-02-28,2025-12-30,3228,3162.2776601683795
+TSLA,ridge,"V5 core, quarter trend instead of reversal",base,2015,715,2012-02-28,2014-12-30,462,31622.776601683792
+TSLA,ridge,"V5 core, quarter trend instead of reversal",base,2016,967,2012-02-28,2015-12-30,714,1000.0
+TSLA,ridge,"V5 core, quarter trend instead of reversal",base,2017,1219,2012-02-28,2016-12-29,966,0.01
+TSLA,ridge,"V5 core, quarter trend instead of reversal",base,2018,1470,2012-02-28,2017-12-28,1217,10000000.0
+TSLA,ridge,"V5 core, quarter trend instead of reversal",base,2019,1721,2012-02-28,2018-12-28,1468,10000000.0
+TSLA,ridge,"V5 core, quarter trend instead of reversal",base,2020,1973,2012-02-28,2019-12-30,1720,3162.2776601683795
+TSLA,ridge,"V5 core, quarter trend instead of reversal",base,2021,2226,2012-02-28,2020-12-30,1973,0.01
+TSLA,ridge,"V5 core, quarter trend instead of reversal",base,2022,2478,2012-02-28,2021-12-30,2225,3162.2776601683795
+TSLA,ridge,"V5 core, quarter trend instead of reversal",base,2023,2729,2012-02-28,2022-12-29,2476,10000000.0
+TSLA,ridge,"V5 core, quarter trend instead of reversal",base,2024,2979,2012-02-28,2023-12-28,2726,3162.2776601683795
+TSLA,ridge,"V5 core, quarter trend instead of reversal",base,2025,3231,2012-02-28,2024-12-30,2978,0.01
+TSLA,ridge,"V5 core, quarter trend instead of reversal",base,2026,3481,2012-02-28,2025-12-30,3228,1000.0
+TSLA,ridge,V7 all stock features,base,2015,715,2012-02-28,2014-12-30,462,10000.0
+TSLA,ridge,V7 all stock features,base,2016,967,2012-02-28,2015-12-30,714,1000.0
+TSLA,ridge,V7 all stock features,base,2017,1219,2012-02-28,2016-12-29,966,316.22776601683796
+TSLA,ridge,V7 all stock features,base,2018,1470,2012-02-28,2017-12-28,1217,10000000.0
+TSLA,ridge,V7 all stock features,base,2019,1721,2012-02-28,2018-12-28,1468,10000000.0
+TSLA,ridge,V7 all stock features,base,2020,1973,2012-02-28,2019-12-30,1720,10000.0
+TSLA,ridge,V7 all stock features,base,2021,2226,2012-02-28,2020-12-30,1973,316.22776601683796
+TSLA,ridge,V7 all stock features,base,2022,2478,2012-02-28,2021-12-30,2225,3162.2776601683795
+TSLA,ridge,V7 all stock features,base,2023,2729,2012-02-28,2022-12-29,2476,31622.776601683792
+TSLA,ridge,V7 all stock features,base,2024,2979,2012-02-28,2023-12-28,2726,100.0
+TSLA,ridge,V7 all stock features,base,2025,3231,2012-02-28,2024-12-30,2978,316.22776601683796
+TSLA,ridge,V7 all stock features,base,2026,3481,2012-02-28,2025-12-30,3228,10000000.0
+TSLA,ridge,M1 core + market macro,base,2015,715,2012-02-28,2014-12-30,462,1000.0
+TSLA,ridge,M1 core + market macro,base,2016,967,2012-02-28,2015-12-30,714,1000.0
+TSLA,ridge,M1 core + market macro,base,2017,1219,2012-02-28,2016-12-29,966,1000.0
+TSLA,ridge,M1 core + market macro,base,2018,1470,2012-02-28,2017-12-28,1217,10000000.0
+TSLA,ridge,M1 core + market macro,base,2019,1721,2012-02-28,2018-12-28,1468,10000000.0
+TSLA,ridge,M1 core + market macro,base,2020,1973,2012-02-28,2019-12-30,1720,10000.0
+TSLA,ridge,M1 core + market macro,base,2021,2226,2012-02-28,2020-12-30,1973,10000.0
+TSLA,ridge,M1 core + market macro,base,2022,2478,2012-02-28,2021-12-30,2225,31622.776601683792
+TSLA,ridge,M1 core + market macro,base,2023,2729,2012-02-28,2022-12-29,2476,10000000.0
+TSLA,ridge,M1 core + market macro,base,2024,2979,2012-02-28,2023-12-28,2726,31.622776601683793
+TSLA,ridge,M1 core + market macro,base,2025,3231,2012-02-28,2024-12-30,2978,0.01
+TSLA,ridge,M1 core + market macro,base,2026,3481,2012-02-28,2025-12-30,3228,10000000.0
+TSLA,ridge,M2 core + rates and economy,base,2015,715,2012-02-28,2014-12-30,462,31622.776601683792
+TSLA,ridge,M2 core + rates and economy,base,2016,967,2012-02-28,2015-12-30,714,1000.0
+TSLA,ridge,M2 core + rates and economy,base,2017,1219,2012-02-28,2016-12-29,966,0.01
+TSLA,ridge,M2 core + rates and economy,base,2018,1470,2012-02-28,2017-12-28,1217,10000000.0
+TSLA,ridge,M2 core + rates and economy,base,2019,1721,2012-02-28,2018-12-28,1468,10000000.0
+TSLA,ridge,M2 core + rates and economy,base,2020,1973,2012-02-28,2019-12-30,1720,3162.2776601683795
+TSLA,ridge,M2 core + rates and economy,base,2021,2226,2012-02-28,2020-12-30,1973,0.01
+TSLA,ridge,M2 core + rates and economy,base,2022,2478,2012-02-28,2021-12-30,2225,10000.0
+TSLA,ridge,M2 core + rates and economy,base,2023,2729,2012-02-28,2022-12-29,2476,10000000.0
+TSLA,ridge,M2 core + rates and economy,base,2024,2979,2012-02-28,2023-12-28,2726,1000.0
+TSLA,ridge,M2 core + rates and economy,base,2025,3231,2012-02-28,2024-12-30,2978,0.01
+TSLA,ridge,M2 core + rates and economy,base,2026,3481,2012-02-28,2025-12-30,3228,1000.0
+TSLA,ridge,M3 core + all macro,base,2015,715,2012-02-28,2014-12-30,462,1000.0
+TSLA,ridge,M3 core + all macro,base,2016,967,2012-02-28,2015-12-30,714,3162.2776601683795
+TSLA,ridge,M3 core + all macro,base,2017,1219,2012-02-28,2016-12-29,966,1000.0
+TSLA,ridge,M3 core + all macro,base,2018,1470,2012-02-28,2017-12-28,1217,10000000.0
+TSLA,ridge,M3 core + all macro,base,2019,1721,2012-02-28,2018-12-28,1468,10000000.0
+TSLA,ridge,M3 core + all macro,base,2020,1973,2012-02-28,2019-12-30,1720,10000.0
+TSLA,ridge,M3 core + all macro,base,2021,2226,2012-02-28,2020-12-30,1973,10000.0
+TSLA,ridge,M3 core + all macro,base,2022,2478,2012-02-28,2021-12-30,2225,10000000.0
+TSLA,ridge,M3 core + all macro,base,2023,2729,2012-02-28,2022-12-29,2476,10000000.0
+TSLA,ridge,M3 core + all macro,base,2024,2979,2012-02-28,2023-12-28,2726,3162.2776601683795
+TSLA,ridge,M3 core + all macro,base,2025,3231,2012-02-28,2024-12-30,2978,0.01
+TSLA,ridge,M3 core + all macro,base,2026,3481,2012-02-28,2025-12-30,3228,10000000.0
+TSLA,ridge,S1 core + SEC,base,2015,715,2012-02-28,2014-12-30,462,10000000.0
+TSLA,ridge,S1 core + SEC,base,2016,967,2012-02-28,2015-12-30,714,1000.0
+TSLA,ridge,S1 core + SEC,base,2017,1219,2012-02-28,2016-12-29,966,316.22776601683796
+TSLA,ridge,S1 core + SEC,base,2018,1470,2012-02-28,2017-12-28,1217,10000000.0
+TSLA,ridge,S1 core + SEC,base,2019,1721,2012-02-28,2018-12-28,1468,10000000.0
+TSLA,ridge,S1 core + SEC,base,2020,1973,2012-02-28,2019-12-30,1720,1000.0
+TSLA,ridge,S1 core + SEC,base,2021,2226,2012-02-28,2020-12-30,1973,0.01
+TSLA,ridge,S1 core + SEC,base,2022,2478,2012-02-28,2021-12-30,2225,3162.2776601683795
+TSLA,ridge,S1 core + SEC,base,2023,2729,2012-02-28,2022-12-29,2476,10000000.0
+TSLA,ridge,S1 core + SEC,base,2024,2979,2012-02-28,2023-12-28,2726,10000.0
+TSLA,ridge,S1 core + SEC,base,2025,3231,2012-02-28,2024-12-30,2978,0.01
+TSLA,ridge,S1 core + SEC,base,2026,3481,2012-02-28,2025-12-30,3228,3162.2776601683795
+TSLA,ridge,S2 core + all macro + SEC,base,2015,715,2012-02-28,2014-12-30,462,10000000.0
+TSLA,ridge,S2 core + all macro + SEC,base,2016,967,2012-02-28,2015-12-30,714,1000.0
+TSLA,ridge,S2 core + all macro + SEC,base,2017,1219,2012-02-28,2016-12-29,966,1000.0
+TSLA,ridge,S2 core + all macro + SEC,base,2018,1470,2012-02-28,2017-12-28,1217,10000000.0
+TSLA,ridge,S2 core + all macro + SEC,base,2019,1721,2012-02-28,2018-12-28,1468,10000000.0
+TSLA,ridge,S2 core + all macro + SEC,base,2020,1973,2012-02-28,2019-12-30,1720,10000.0
+TSLA,ridge,S2 core + all macro + SEC,base,2021,2226,2012-02-28,2020-12-30,1973,316227.7660168379
+TSLA,ridge,S2 core + all macro + SEC,base,2022,2478,2012-02-28,2021-12-30,2225,100000.0
+TSLA,ridge,S2 core + all macro + SEC,base,2023,2729,2012-02-28,2022-12-29,2476,10000000.0
+TSLA,ridge,S2 core + all macro + SEC,base,2024,2979,2012-02-28,2023-12-28,2726,10000.0
+TSLA,ridge,S2 core + all macro + SEC,base,2025,3231,2012-02-28,2024-12-30,2978,316.22776601683796
+TSLA,ridge,S2 core + all macro + SEC,base,2026,3481,2012-02-28,2025-12-30,3228,10000000.0
+TSLA,ridge,V3 core,+ raw inputs,2015,715,2012-02-28,2014-12-30,462,1000.0
+TSLA,ridge,V3 core,+ raw inputs,2016,967,2012-02-28,2015-12-30,714,3162.2776601683795
+TSLA,ridge,V3 core,+ raw inputs,2017,1219,2012-02-28,2016-12-29,966,316.22776601683796
+TSLA,ridge,V3 core,+ raw inputs,2018,1470,2012-02-28,2017-12-28,1217,10000.0
+TSLA,ridge,V3 core,+ raw inputs,2019,1721,2012-02-28,2018-12-28,1468,10000000.0
+TSLA,ridge,V3 core,+ raw inputs,2020,1973,2012-02-28,2019-12-30,1720,3162.2776601683795
+TSLA,ridge,V3 core,+ raw inputs,2021,2226,2012-02-28,2020-12-30,1973,1000.0
+TSLA,ridge,V3 core,+ raw inputs,2022,2478,2012-02-28,2021-12-30,2225,10000.0
+TSLA,ridge,V3 core,+ raw inputs,2023,2729,2012-02-28,2022-12-29,2476,10000000.0
+TSLA,ridge,V3 core,+ raw inputs,2024,2979,2012-02-28,2023-12-28,2726,0.01
+TSLA,ridge,V3 core,+ raw inputs,2025,3231,2012-02-28,2024-12-30,2978,10000.0
+TSLA,ridge,V3 core,+ raw inputs,2026,3481,2012-02-28,2025-12-30,3228,3162.2776601683795
+TSLA,ridge,V3 core,+ regimes,2015,715,2012-02-28,2014-12-30,462,10000000.0
+TSLA,ridge,V3 core,+ regimes,2016,967,2012-02-28,2015-12-30,714,1000.0
+TSLA,ridge,V3 core,+ regimes,2017,1219,2012-02-28,2016-12-29,966,0.01
+TSLA,ridge,V3 core,+ regimes,2018,1470,2012-02-28,2017-12-28,1217,10000000.0
+TSLA,ridge,V3 core,+ regimes,2019,1721,2012-02-28,2018-12-28,1468,10000000.0
+TSLA,ridge,V3 core,+ regimes,2020,1973,2012-02-28,2019-12-30,1720,3162.2776601683795
+TSLA,ridge,V3 core,+ regimes,2021,2226,2012-02-28,2020-12-30,1973,1000.0
+TSLA,ridge,V3 core,+ regimes,2022,2478,2012-02-28,2021-12-30,2225,10000000.0
+TSLA,ridge,V3 core,+ regimes,2023,2729,2012-02-28,2022-12-29,2476,10000000.0
+TSLA,ridge,V3 core,+ regimes,2024,2979,2012-02-28,2023-12-28,2726,0.01
+TSLA,ridge,V3 core,+ regimes,2025,3231,2012-02-28,2024-12-30,2978,0.01
+TSLA,ridge,V3 core,+ regimes,2026,3481,2012-02-28,2025-12-30,3228,3162.2776601683795
+TSLA,ridge,V3 core,+ regimes x moves,2015,715,2012-02-28,2014-12-30,462,3162.2776601683795
+TSLA,ridge,V3 core,+ regimes x moves,2016,967,2012-02-28,2015-12-30,714,3162.2776601683795
+TSLA,ridge,V3 core,+ regimes x moves,2017,1219,2012-02-28,2016-12-29,966,1000.0
+TSLA,ridge,V3 core,+ regimes x moves,2018,1470,2012-02-28,2017-12-28,1217,10000000.0
+TSLA,ridge,V3 core,+ regimes x moves,2019,1721,2012-02-28,2018-12-28,1468,10000000.0
+TSLA,ridge,V3 core,+ regimes x moves,2020,1973,2012-02-28,2019-12-30,1720,3162.2776601683795
+TSLA,ridge,V3 core,+ regimes x moves,2021,2226,2012-02-28,2020-12-30,1973,3162.2776601683795
+TSLA,ridge,V3 core,+ regimes x moves,2022,2478,2012-02-28,2021-12-30,2225,31622.776601683792
+TSLA,ridge,V3 core,+ regimes x moves,2023,2729,2012-02-28,2022-12-29,2476,10000000.0
+TSLA,ridge,V3 core,+ regimes x moves,2024,2979,2012-02-28,2023-12-28,2726,3.1622776601683795
+TSLA,ridge,V3 core,+ regimes x moves,2025,3231,2012-02-28,2024-12-30,2978,0.01
+TSLA,ridge,V3 core,+ regimes x moves,2026,3481,2012-02-28,2025-12-30,3228,1000.0
+TSLA,ridge,M3 core + all macro,+ raw inputs,2015,715,2012-02-28,2014-12-30,462,316.22776601683796
+TSLA,ridge,M3 core + all macro,+ raw inputs,2016,967,2012-02-28,2015-12-30,714,3162.2776601683795
+TSLA,ridge,M3 core + all macro,+ raw inputs,2017,1219,2012-02-28,2016-12-29,966,1000.0
+TSLA,ridge,M3 core + all macro,+ raw inputs,2018,1470,2012-02-28,2017-12-28,1217,10000000.0
+TSLA,ridge,M3 core + all macro,+ raw inputs,2019,1721,2012-02-28,2018-12-28,1468,316227.7660168379
+TSLA,ridge,M3 core + all macro,+ raw inputs,2020,1973,2012-02-28,2019-12-30,1720,10000.0
+TSLA,ridge,M3 core + all macro,+ raw inputs,2021,2226,2012-02-28,2020-12-30,1973,10000.0
+TSLA,ridge,M3 core + all macro,+ raw inputs,2022,2478,2012-02-28,2021-12-30,2225,10000000.0
+TSLA,ridge,M3 core + all macro,+ raw inputs,2023,2729,2012-02-28,2022-12-29,2476,10000000.0
+TSLA,ridge,M3 core + all macro,+ raw inputs,2024,2979,2012-02-28,2023-12-28,2726,1000.0
+TSLA,ridge,M3 core + all macro,+ raw inputs,2025,3231,2012-02-28,2024-12-30,2978,10000.0
+TSLA,ridge,M3 core + all macro,+ raw inputs,2026,3481,2012-02-28,2025-12-30,3228,0.01
+TSLA,ridge,M3 core + all macro,+ regimes,2015,715,2012-02-28,2014-12-30,462,1000.0
+TSLA,ridge,M3 core + all macro,+ regimes,2016,967,2012-02-28,2015-12-30,714,3162.2776601683795
+TSLA,ridge,M3 core + all macro,+ regimes,2017,1219,2012-02-28,2016-12-29,966,1000.0
+TSLA,ridge,M3 core + all macro,+ regimes,2018,1470,2012-02-28,2017-12-28,1217,10000000.0
+TSLA,ridge,M3 core + all macro,+ regimes,2019,1721,2012-02-28,2018-12-28,1468,10000000.0
+TSLA,ridge,M3 core + all macro,+ regimes,2020,1973,2012-02-28,2019-12-30,1720,10000.0
+TSLA,ridge,M3 core + all macro,+ regimes,2021,2226,2012-02-28,2020-12-30,1973,31622.776601683792
+TSLA,ridge,M3 core + all macro,+ regimes,2022,2478,2012-02-28,2021-12-30,2225,10000000.0
+TSLA,ridge,M3 core + all macro,+ regimes,2023,2729,2012-02-28,2022-12-29,2476,10000000.0
+TSLA,ridge,M3 core + all macro,+ regimes,2024,2979,2012-02-28,2023-12-28,2726,3162.2776601683795
+TSLA,ridge,M3 core + all macro,+ regimes,2025,3231,2012-02-28,2024-12-30,2978,0.01
+TSLA,ridge,M3 core + all macro,+ regimes,2026,3481,2012-02-28,2025-12-30,3228,10000000.0
+TSLA,ridge,M3 core + all macro,+ regimes x moves,2015,715,2012-02-28,2014-12-30,462,1000.0
+TSLA,ridge,M3 core + all macro,+ regimes x moves,2016,967,2012-02-28,2015-12-30,714,3162.2776601683795
+TSLA,ridge,M3 core + all macro,+ regimes x moves,2017,1219,2012-02-28,2016-12-29,966,3162.2776601683795
+TSLA,ridge,M3 core + all macro,+ regimes x moves,2018,1470,2012-02-28,2017-12-28,1217,10000000.0
+TSLA,ridge,M3 core + all macro,+ regimes x moves,2019,1721,2012-02-28,2018-12-28,1468,10000000.0
+TSLA,ridge,M3 core + all macro,+ regimes x moves,2020,1973,2012-02-28,2019-12-30,1720,10000.0
+TSLA,ridge,M3 core + all macro,+ regimes x moves,2021,2226,2012-02-28,2020-12-30,1973,31622.776601683792
+TSLA,ridge,M3 core + all macro,+ regimes x moves,2022,2478,2012-02-28,2021-12-30,2225,10000000.0
+TSLA,ridge,M3 core + all macro,+ regimes x moves,2023,2729,2012-02-28,2022-12-29,2476,10000000.0
+TSLA,ridge,M3 core + all macro,+ regimes x moves,2024,2979,2012-02-28,2023-12-28,2726,3162.2776601683795
+TSLA,ridge,M3 core + all macro,+ regimes x moves,2025,3231,2012-02-28,2024-12-30,2978,0.01
+TSLA,ridge,M3 core + all macro,+ regimes x moves,2026,3481,2012-02-28,2025-12-30,3228,10000.0
+TSLA,ridge,V3 core,+ regimes (2),2015,715,2012-02-28,2014-12-30,462,31622.776601683792
+TSLA,ridge,V3 core,+ regimes (2),2016,967,2012-02-28,2015-12-30,714,1000.0
+TSLA,ridge,V3 core,+ regimes (2),2017,1219,2012-02-28,2016-12-29,966,0.01
+TSLA,ridge,V3 core,+ regimes (2),2018,1470,2012-02-28,2017-12-28,1217,10000000.0
+TSLA,ridge,V3 core,+ regimes (2),2019,1721,2012-02-28,2018-12-28,1468,10000000.0
+TSLA,ridge,V3 core,+ regimes (2),2020,1973,2012-02-28,2019-12-30,1720,3162.2776601683795
+TSLA,ridge,V3 core,+ regimes (2),2021,2226,2012-02-28,2020-12-30,1973,0.01
+TSLA,ridge,V3 core,+ regimes (2),2022,2478,2012-02-28,2021-12-30,2225,3162.2776601683795
+TSLA,ridge,V3 core,+ regimes (2),2023,2729,2012-02-28,2022-12-29,2476,10000000.0
+TSLA,ridge,V3 core,+ regimes (2),2024,2979,2012-02-28,2023-12-28,2726,0.01
+TSLA,ridge,V3 core,+ regimes (2),2025,3231,2012-02-28,2024-12-30,2978,0.01
+TSLA,ridge,V3 core,+ regimes (2),2026,3481,2012-02-28,2025-12-30,3228,10000.0
+TSLA,ridge,V3 core,+ regimes (2) x moves,2015,715,2012-02-28,2014-12-30,462,10000000.0
+TSLA,ridge,V3 core,+ regimes (2) x moves,2016,967,2012-02-28,2015-12-30,714,1000.0
+TSLA,ridge,V3 core,+ regimes (2) x moves,2017,1219,2012-02-28,2016-12-29,966,0.01
+TSLA,ridge,V3 core,+ regimes (2) x moves,2018,1470,2012-02-28,2017-12-28,1217,10000000.0
+TSLA,ridge,V3 core,+ regimes (2) x moves,2019,1721,2012-02-28,2018-12-28,1468,10000000.0
+TSLA,ridge,V3 core,+ regimes (2) x moves,2020,1973,2012-02-28,2019-12-30,1720,10000.0
+TSLA,ridge,V3 core,+ regimes (2) x moves,2021,2226,2012-02-28,2020-12-30,1973,316.22776601683796
+TSLA,ridge,V3 core,+ regimes (2) x moves,2022,2478,2012-02-28,2021-12-30,2225,3162.2776601683795
+TSLA,ridge,V3 core,+ regimes (2) x moves,2023,2729,2012-02-28,2022-12-29,2476,10000000.0
+TSLA,ridge,V3 core,+ regimes (2) x moves,2024,2979,2012-02-28,2023-12-28,2726,0.01
+TSLA,ridge,V3 core,+ regimes (2) x moves,2025,3231,2012-02-28,2024-12-30,2978,0.01
+TSLA,ridge,V3 core,+ regimes (2) x moves,2026,3481,2012-02-28,2025-12-30,3228,1000.0

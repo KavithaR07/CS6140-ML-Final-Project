@@ -179,3 +179,5 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+# Ridge predictions (16 MB); python src/ridge_baseline.py recreates them
+results/ridge/predictions.csv

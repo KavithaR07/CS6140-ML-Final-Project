@@ -1,22 +1,39 @@
-"""Ridge baseline: walk-forward, every feature variation, all three stocks.
+"""Ridge baseline on the shared pipeline: every frozen feature set plus the regime comparisons.
 
 Setup
+    data         shared.load_dataset: one row per trading day with every frozen feature, so all
+                 feature sets and versions for a stock are scored on exactly the same days
     label        next trading day's return (close to close); its sign gives up/down
-    rows         one per trading day where every pool feature exists, so all variations
-                 are scored on exactly the same days for a given stock
-    walk-forward expanding window, retrained once a year; test years 2015 through Oct 2026
+    walk-forward shared.walk_forward: expanding window, retrained once a year, test years 2015
+                 through Oct 2026. Training rows are the ones whose label is known before Jan 1
+                 of the test year (target_date < Jan 1).
     each fit     (all learned from that year's training rows only)
-                 1. clip each feature to its 1st-99th percentile (a few days like April 2020 oil are extreme)
+                 1. clip each feature to its 1st-99th percentile
                  2. standardize (Ridge's penalty treats every coefficient the same, so units matter)
-                 3. clip extreme training labels at 3 standard deviations, so a few huge days don't dominate
-                 4. pick the penalty strength (alpha) on the last year of the training window,
-                    then refit on the whole window
-    baselines    always guess "up" (direction), predict the training-window average return (size)
-    periods      2015-2019 is where we compare variations; 2020-2026 is the check on the winners
+                 3. clip extreme training labels at 3 standard deviations
+                 4. pick the penalty strength (alpha) on the last 252 training days, fitting on the
+                    earlier rows whose labels are known before those days start, then refit on the
+                    whole window
+    runs         1. all 10 frozen feature sets (feature_sets.FEATURE_SETS), base version
+                 2. regimes, 3 (main): on V3 core and M3, the base version plus
+                      + raw inputs        the four GMM inputs as plain features
+                      + regimes           regime probabilities
+                      + regimes x moves   regime probabilities, plus each one times the overnight
+                                          gap and times the days 2-5 return
+                 3. regimes, 2 (check): on V3 core, + regimes (2) and + regimes (2) x moves
+                 Plain regime columns only shift Ridge's prediction up or down. The "x moves"
+                 versions let the effect of recent moves differ by regime, which trees can do on
+                 their own, so only Ridge gets them.
+    scoring      shared.score_table: accuracy vs always guessing "up", with block-bootstrap intervals
+                 shared.compare: each regime version minus base on the same days, paired
+    periods      2015-2019 is where versions get compared; 2020-2026 is the check
 
-Outputs
-    results/ridge_baseline_results.csv      one row per stock x variation x period
-    results/ridge_baseline_predictions.csv  every test-day prediction (for later analysis)
+Outputs (results/ridge/)
+    predictions.csv    every test-day prediction, columns shared.PREDICTION_COLUMNS
+    scores.csv         one row per stock x feature set x version x period
+    comparisons.csv    each regime version minus base, per stock and period
+    fits.csv           one row per yearly fit: training rows, chosen alpha
+    coefficients.csv   each yearly fit's coefficients (per standard deviation of the feature)
 
 Run from the repo root: python src/ridge_baseline.py
 """
@@ -31,22 +48,20 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from features import MACRO_CATALOG, MODEL_START, STOCK_CATALOG, load_table, macro_features, stock_features
+from feature_sets import (CHECK_BASE_SET, FEATURE_SETS, REGIME_BASE_SETS, REGIME_COLUMNS,  # noqa: E402
+                          check_versions, regime_versions)
+from shared import (PERIODS, PREDICTION_COLUMNS, STOCKS, add_regimes, compare, load_dataset,  # noqa: E402
+                    load_regimes, score_table, walk_forward)
 
 ROOT = Path(__file__).resolve().parent.parent
-RESULTS = ROOT / "results"
-STOCKS = ["BRK-B", "PEP", "TSLA"]
-TEST_YEARS = range(2015, 2027)
-ALPHAS = np.logspace(-2, 7, 19)  # up to 1e7: at the top, every coefficient is shrunk to about zero (= predict the average)
+OUT = ROOT / "results" / "ridge"
+MODEL = "ridge"
+ALPHAS = np.logspace(-2, 7, 19)  # up to 1e7: at the top every coefficient is about zero (= predict the average)
 VALIDATION_DAYS = 252
+INTERACT_WITH = ["gap_overnight", "ret_days2to5"]
 
-STOCK_POOL = [k for k, v in STOCK_CATALOG.items() if v[1] == "pool"]
-MACRO_POOL = [k for k, v in MACRO_CATALOG.items() if v[1] == "pool"]
-
-# The checkpoint's variations now live in src/feature_sets.py (frozen, shared by all models).
-# This name is kept so older imports still work. Note the S1/S2 sets need the SEC columns,
-# which only the shared dataset (src/build_shared_dataset.py) has.
-from feature_sets import FEATURE_SETS as VARIATIONS  # noqa: E402
+# Kept for older scripts that import it (random_forest.py); the sets live in feature_sets.py.
+VARIATIONS = FEATURE_SETS
 
 
 class PercentileClipper(BaseEstimator, TransformerMixin):
@@ -73,85 +88,131 @@ def clip_labels(y):
     return y.clip(y.mean() - 3 * s, y.mean() + 3 * s)
 
 
-def fit_one_year(X_train, y_train):
-    """Pick alpha on the last year of the training window, then refit on all of it."""
-    X_in, y_in = X_train[:-VALIDATION_DAYS], y_train[:-VALIDATION_DAYS]
-    X_val, y_val = X_train[-VALIDATION_DAYS:], y_train[-VALIDATION_DAYS:]
+# ---------------------------------------------------------------- what gets run
+def interaction_columns(k):
+    return [f"{p}*{m}" for p in REGIME_COLUMNS[k] for m in INTERACT_WITH]
+
+
+def add_interactions(rows, k):
+    rows = rows.copy()
+    for p in REGIME_COLUMNS[k]:
+        for m in INTERACT_WITH:
+            rows[f"{p}*{m}"] = rows[p] * rows[m]
+    return rows
+
+
+def run_list():
+    """(feature_set, version, features, regime k or None, with interactions)"""
+    runs = [(name, "base", feats, None, False) for name, (feats, _) in FEATURE_SETS.items()]
+    for name in REGIME_BASE_SETS:
+        v = regime_versions(name)
+        runs += [(name, "+ raw inputs", v["+ raw inputs"], None, False),
+                 (name, "+ regimes", v["+ regimes"], 3, False),
+                 (name, "+ regimes x moves", v["+ regimes"] + interaction_columns(3), 3, True)]
+    c = check_versions()["+ regimes (2)"]
+    runs += [(CHECK_BASE_SET, "+ regimes (2)", c, 2, False),
+             (CHECK_BASE_SET, "+ regimes (2) x moves", c + interaction_columns(2), 2, True)]
+    return runs
+
+
+# ---------------------------------------------------------------- fitting
+def fit_one_year(train, features):
+    """Pick alpha on the last VALIDATION_DAYS training days, then refit on the whole window.
+
+    The rows used to fit during the alpha search must have labels known before the
+    validation days start (same target_date rule as the yearly split).
+    """
+    X, y = train[features].to_numpy(), train["ret_next"]
+    val_start = train["date"].iloc[-VALIDATION_DAYS]
+    inner = (train["target_date"] < val_start).to_numpy()
+    val = (train["date"] >= val_start).to_numpy()
     errors = []
     for a in ALPHAS:
-        m = make_model(a).fit(X_in, clip_labels(y_in))
-        errors.append(np.mean((m.predict(X_val) - y_val) ** 2))
+        m = make_model(a).fit(X[inner], clip_labels(y[inner]))
+        errors.append(np.mean((m.predict(X[val]) - y[val].to_numpy()) ** 2))
     best = ALPHAS[int(np.argmin(errors))]
-    return make_model(best).fit(X_train, clip_labels(y_train)), best
+    return make_model(best).fit(X, clip_labels(y)), best, int(inner.sum())
 
 
-def dataset(ticker, macro):
-    table = load_table(ticker)
-    f = stock_features(ticker).merge(macro, on="date", how="left")
-    f["ret_next"] = table["ret_next"].to_numpy()
-    f = f.replace([np.inf, -np.inf], np.nan)
-    needed = STOCK_POOL + MACRO_POOL + ["ret_next"]
-    keep = (f["date"] >= MODEL_START[ticker]) & f[needed].notna().all(axis=1)
-    return f.loc[keep].reset_index(drop=True)
+def run_one(data, regimes, feature_set, version, features, k, interact):
+    preds, fits, coefs = [], [], []
+    for year, train, test in walk_forward(data):
+        if k is not None:
+            train, test = add_regimes(train, regimes[k], year, k), add_regimes(test, regimes[k], year, k)
+        if interact:
+            train, test = add_interactions(train, k), add_interactions(test, k)
+        assert train["date"].is_monotonic_increasing and train["target_date"].max() < test["date"].min()
+        model, alpha, inner_rows = fit_one_year(train, features)
+        preds.append(pd.DataFrame({
+            "date": test["date"].to_numpy(), "target_date": test["target_date"].to_numpy(),
+            "actual_return": test["ret_next"].to_numpy(), "predicted_return": model.predict(test[features].to_numpy()),
+            "train_mean": train["ret_next"].mean()}))
+        fits.append({"test_year": year, "train_rows": len(train), "train_start": train["date"].min().date(),
+                     "train_end": train["date"].max().date(), "alpha_search_rows": inner_rows, "alpha": alpha})
+        coefs.append(pd.DataFrame({"test_year": year, "feature": features,
+                                   "coef": model.named_steps["ridge"].coef_, "alpha": alpha}))
+    label = {"model": MODEL, "feature_set": feature_set, "version": version}
+    return (pd.concat(preds).assign(**label), pd.DataFrame(fits).assign(**label), pd.concat(coefs).assign(**label))
 
 
-def walk_forward(data, cols):
+def compare_versions(preds):
+    """Each non-base version minus base on the same feature set, per stock and period."""
     rows = []
-    for year in TEST_YEARS:
-        train = data[data["date"] < f"{year}-01-01"]
-        test = data[data["date"].dt.year == year]
-        if test.empty:
-            continue
-        model, alpha = fit_one_year(train[cols].to_numpy(), train["ret_next"])
-        pred = model.predict(test[cols].to_numpy())
-        rows.append(pd.DataFrame({
-            "date": test["date"].to_numpy(), "actual": test["ret_next"].to_numpy(), "pred": pred,
-            "train_mean": train["ret_next"].mean(), "alpha": alpha,
-        }))
-    return pd.concat(rows, ignore_index=True)
-
-
-def score(p):
-    up = p["actual"] > 0
-    n = len(p)
-    acc = np.mean((p["pred"] > 0) == up)
-    base = np.mean(up)  # always guess "up"
-    return {
-        "days": n,
-        "accuracy": acc,
-        "always_up": base,
-        "edge_pts": 100 * (acc - base),
-        "margin_pts": 100 * 1.96 * np.sqrt(base * (1 - base) / n),  # rough 95% noise band for a hit rate
-        "pred_up_share": np.mean(p["pred"] > 0),
-        "mae": np.mean(np.abs(p["pred"] - p["actual"])),
-        "mae_baseline": np.mean(np.abs(p["train_mean"] - p["actual"])),
-        "median_alpha": float(np.median(p["alpha"])),
-    }
+    for (ticker, feature_set), group in preds.groupby(["ticker", "feature_set"]):
+        base = group[group["version"] == "base"]
+        for version in group["version"].unique():
+            if version == "base":
+                continue
+            other = group[group["version"] == version]
+            for period, (first, last) in PERIODS.items():
+                a = base[base["date"].dt.year.between(first, last)]
+                b = other[other["date"].dt.year.between(first, last)]
+                rows.append({"ticker": ticker, "model": MODEL, "feature_set": feature_set,
+                             "version": version, "vs": "base", "period": period, **compare(a, b)})
+    return pd.DataFrame(rows)
 
 
 if __name__ == "__main__":
-    RESULTS.mkdir(parents=True, exist_ok=True)
-    macro = macro_features()
-    results, preds = [], []
+    OUT.mkdir(parents=True, exist_ok=True)
+    regimes = {3: load_regimes(3), 2: load_regimes(2)}
+    runs = run_list()
+    preds, fits, coefs = [], [], []
     for ticker in STOCKS:
-        data = dataset(ticker, macro)
-        print(f"{ticker}: {len(data)} rows, {data['date'].min().date()} to {data['date'].max().date()}")
-        for name, (cols, question) in VARIATIONS.items():
-            p = walk_forward(data, cols)
-            p.insert(0, "variation", name)
-            p.insert(0, "ticker", ticker)
-            preds.append(p)
-            for period, mask in [("2015-2026", p["date"].dt.year >= 2015),
-                                 ("2015-2019 (compare)", p["date"].dt.year <= 2019),
-                                 ("2020-2026 (check)", p["date"].dt.year >= 2020)]:
-                results.append({"ticker": ticker, "variation": name, "period": period, "question": question,
-                                **score(p[mask])})
-    res = pd.DataFrame(results)
-    res.to_csv(RESULTS / "ridge_baseline_results.csv", index=False)
-    pd.concat(preds).to_csv(RESULTS / "ridge_baseline_predictions.csv", index=False)
+        data = load_dataset(ticker)
+        print(f"{ticker}: {len(data)} rows, {data['date'].min().date()} to {data['date'].max().date()}, "
+              f"{len(runs)} runs")
+        for feature_set, version, features, k, interact in runs:
+            p, f, c = run_one(data, regimes, feature_set, version, features, k, interact)
+            preds.append(p.assign(ticker=ticker))
+            fits.append(f.assign(ticker=ticker))
+            coefs.append(c.assign(ticker=ticker))
 
-    pd.set_option("display.width", 220)
-    show = res[res["period"] == "2015-2019 (compare)"][
-        ["ticker", "variation", "days", "accuracy", "always_up", "edge_pts", "margin_pts", "pred_up_share", "mae", "mae_baseline", "median_alpha"]]
-    print("\n2015-2019, where variations get compared:")
-    print(show.round(4).to_string(index=False))
+    preds = pd.concat(preds, ignore_index=True)[PREDICTION_COLUMNS]
+    fits = pd.concat(fits, ignore_index=True)
+    coefs = pd.concat(coefs, ignore_index=True)
+    lead = ["ticker", "model", "feature_set", "version"]
+    fits = fits[lead + [c for c in fits.columns if c not in lead]]
+    coefs = coefs[lead + [c for c in coefs.columns if c not in lead]]
+
+    scores = score_table(preds)
+    alpha = fits.groupby(lead)["alpha"].median().rename("median_alpha").reset_index()
+    scores = scores.merge(alpha, on=lead, how="left")
+    comparisons = compare_versions(preds)
+
+    preds.to_csv(OUT / "predictions.csv", index=False, float_format="%.8g")
+    scores.to_csv(OUT / "scores.csv", index=False)
+    comparisons.to_csv(OUT / "comparisons.csv", index=False)
+    fits.to_csv(OUT / "fits.csv", index=False)
+    coefs.to_csv(OUT / "coefficients.csv", index=False)
+
+    pd.set_option("display.width", 250)
+    period = "2015-2019 (compare)"
+    show = scores[(scores["period"] == period) & (scores["version"] == "base")]
+    print(f"\n{period}, every feature set (base version):")
+    print(show[["ticker", "feature_set", "days", "accuracy", "always_up", "edge_pts", "edge_lo_pts", "edge_hi_pts",
+                "pred_up_share", "median_alpha"]].round(3).to_string(index=False))
+    show = comparisons[comparisons["period"] == period]
+    print(f"\n{period}, regime versions minus base (points of accuracy, 95% block-bootstrap interval):")
+    print(show[["ticker", "feature_set", "version", "accuracy_a", "accuracy_b", "diff_pts", "diff_lo_pts",
+                "diff_hi_pts"]].round(3).to_string(index=False))
+    print(f"\nWrote {OUT.relative_to(ROOT)}: predictions ({len(preds)} rows), scores, comparisons, fits, coefficients")

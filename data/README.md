@@ -24,10 +24,10 @@ python src/download_data.py          # raw data (already in data/raw/, only reru
 python src/build_modeling_table.py   # -> data/processed/modeling/<TICKER>.csv
 python src/eda_modeling_table.py     # EDA charts -> results/figures/modeling_*.png
 python src/feature_overlap_chart.py  # feature overlap charts -> results/figures/feature_overlap_*.png
-python src/ridge_baseline.py         # Ridge walk-forward -> results/ridge_baseline_*.csv
+python src/ridge_baseline.py         # Ridge on the shared datasets -> results/ridge/*.csv
 ```
 
-Needs pandas, numpy, matplotlib and scikit-learn (all in `requirements.txt`). The Ridge run takes about half a minute. `results/ridge_baseline_predictions.csv` (every test-day prediction, about 10 MB) isn't committed; the last step recreates it.
+Needs pandas, numpy, matplotlib and scikit-learn (all in `requirements.txt`). The Ridge run takes under 2 minutes. `results/ridge/predictions.csv` (every test-day prediction, about 16 MB) isn't committed; the last step recreates it.
 
 ### `processed/modeling/`
 
