@@ -1,0 +1,11 @@
+indicator,first_vintage,last_vintage,total_vintages,retrieved_vintages,vintages_in_research_period,status
+BAA10Y,2014-01-27,2026-12-04,3013,3013,2992,Starts after research period
+DCOILWTICO,2011-04-06,2026-12-02,809,809,804,Starts after research period
+DFII10,2005-10-12,2026-12-04,5146,5146,4024,Starts before research period
+DGS10,2005-06-28,2026-12-04,5164,5164,4024,Starts before research period
+DGS2,2005-06-28,2026-12-04,5165,5165,4025,Starts before research period
+DTWEXBGS,2019-02-04,2026-11-30,409,409,404,Starts after research period
+ICSA,2009-05-28,2026-12-03,909,909,847,Starts before research period
+T10Y2Y,2014-01-27,2026-12-04,3175,3175,3153,Starts after research period
+T10YIE,2014-01-27,2026-12-04,3179,3179,3157,Starts after research period
+VIXCLS,2010-11-22,2026-12-03,3987,3987,3964,Starts after research period

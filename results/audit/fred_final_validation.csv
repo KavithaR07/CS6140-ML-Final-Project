@@ -1,0 +1,8 @@
+check,errors
+duplicate_trading_dates,0
+duplicate_audit_records,0
+future_observations,0
+future_vintages,0
+expired_vintages,0
+incorrect_cutoffs,0
+invalid_values,0

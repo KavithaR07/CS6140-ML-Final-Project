@@ -1,0 +1,4 @@
+indicator,available_dates,review_threshold_days,stale_dates,stale_percentage,mean_age,median_age,p90_age,p95_age,p99_age,max_age
+BAA10Y,3210,7,108,3.3645,4.85,1.0,4.0,4.0,118.90999999999985,166.0
+ICSA,4111,14,38,0.9243,8.86,9.0,11.0,11.0,11.0,60.0
+DCOILWTICO,3915,10,39,0.9962,5.28,6.0,8.0,8.0,10.0,33.0
