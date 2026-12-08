@@ -92,13 +92,16 @@ if __name__ == "__main__":
     stock = [stock_features(t).loc[lambda f: f.date >= MODEL_START[t]].dropna() for t in ["BRK-B", "PEP", "TSLA"]]
     per_stock = {t: f.drop(columns="date").corr(method="spearman").abs() for t, f in zip(["BRK-B", "PEP", "TSLA"], stock)}
     sc = abs_corr(stock)
+    n_stock_pool = sum(v[1] == "pool" for v in STOCK_CATALOG.values())
+    n_macro_pool = sum(v[1] == "pool" for v in MACRO_CATALOG.values())
     draw(sc, STOCK_CATALOG, FIGS / "feature_overlap_stock.png", "Stock features, grouped by what they capture",
-         "Overlap averaged over Berkshire, Pepsi and Tesla, 2009 to Oct 2026. Bold = in the 15-feature pool. "
+         f"Overlap averaged over Berkshire, Pepsi and Tesla, 2009 to Oct 2026. Bold = in the {n_stock_pool}-feature pool. "
          "Values shown where overlap is 0.5 or more.")
     macro = macro_features().loc[lambda f: f.date >= "2009-01-01"].dropna()
     mc = abs_corr([macro])
     draw(mc, MACRO_CATALOG, FIGS / "feature_overlap_macro.png", "Macro features, grouped by what they capture",
-         "Same for every stock, 2009 to Oct 2026. Bold = in the 10-feature pool. Values shown where overlap is 0.5 or more.")
+         f"Same for every stock, 2009 to Oct 2026. Bold = in the {n_macro_pool}-feature pool. "
+         "Values shown where overlap is 0.5 or more.")
     pd.set_option("display.width", 200)
     s = strongest(sc, STOCK_CATALOG)
     for t, c in per_stock.items():
