@@ -3,8 +3,10 @@
 Each row holds what was known at that day's close, plus the next-day labels.
 
     prices      the stock's own open/high/low/close/adj_close/volume, plus
-                dividend-adjusted open/high/low, the S&P 500 close and the VIX close
-                (market quotes, known at the close and never revised)
+                dividend-adjusted open/high/low, the S&P 500 close, and the VIX close
+                from the day before (market quotes, never revised). The VIX keeps
+                updating until 4:15pm ET, 15 minutes after stocks close, so the same-day
+                VIX close isn't known at the 4pm close. The previous day's close is.
     macro       the point-in-time FRED file (data/processed/fred_final/fred_final.csv,
                 built by src/build_fred_point_in_time.py from ALFRED vintages): for each
                 trading day, only values that had been published by the day before
@@ -52,6 +54,19 @@ def load_fred():
     return fred[["date"] + FRED_COLUMNS]
 
 
+def previous_vix_close(dates, vix):
+    """VIX as known at each date's 4pm stock close: the last VIX close from an earlier day.
+
+    The VIX keeps updating until 4:15pm ET, 15 minutes after stocks close, so the same-day
+    close includes information from after the stock close. Holiday rows with no VIX value
+    are skipped.
+    """
+    v = vix.loc[vix["close"].notna(), ["date", "close"]].sort_values("date")
+    d = pd.DataFrame({"date": pd.to_datetime(pd.Series(dates)).to_numpy(), "order": range(len(dates))})
+    out = pd.merge_asof(d.sort_values("date"), v, on="date", allow_exact_matches=False)
+    return out.sort_values("order")["close"].to_numpy()
+
+
 def build(ticker, sp500, vix, fred):
     px = load_prices(ticker)
     px = px[(px["date"] >= TABLE_START) & (px["date"] <= END_DATE)].reset_index(drop=True)
@@ -62,11 +77,10 @@ def build(ticker, sp500, vix, fred):
     for col in ["open", "high", "low"]:
         px[f"adj_{col}"] = px[col] * factor
 
-    # S&P 500 and VIX closes on the same day
+    # S&P 500 close on the same day (4pm); VIX close from the day before (it settles at 4:15pm)
     px = px.merge(sp500[["date", "adj_close"]].rename(columns={"adj_close": "sp500_close"}),
                   on="date", how="left", validate="one_to_one")
-    px = px.merge(vix[["date", "close"]].rename(columns={"close": "VIX"}),
-                  on="date", how="left", validate="one_to_one")
+    px["VIX"] = previous_vix_close(px["date"], vix)
 
     # FRED, point in time (fred_final is on the S&P 500 calendar, which covers every stock day)
     missing_days = ~px["date"].isin(fred["date"])

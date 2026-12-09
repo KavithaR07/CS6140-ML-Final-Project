@@ -61,7 +61,7 @@ STOCK_CATALOG = {
 }
 
 MACRO_CATALOG = {
-    "vix":                  ("Fear and volatility", "pool", "VIX close"),
+    "vix":                  ("Fear and volatility", "pool", "VIX close from the day before (VIX settles at 4:15pm, after stocks close)"),
     "vix_chg_5d":           ("Fear and volatility", "pool", "VIX change over 5 days"),
     "sp500_vol_21d":        ("Fear and volatility", "held", "S&P 500 realized volatility, 21 days"),
     "vix_minus_realized":   ("Fear and volatility", "pool", "VIX minus S&P realized vol (fear beyond what's happening)"),

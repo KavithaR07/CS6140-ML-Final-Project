@@ -10,7 +10,7 @@ It gives each trading day a market "state" using only market-wide data. Then we 
 
 Four, the same for every stock:
 
-- VIX (logged)
+- VIX (logged), from the day before. The VIX settles at 4:15pm, after stocks close at 4:00, so the same-day value isn't known yet at the close.
 - S&P 500 21-day realized volatility (logged)
 - S&P 500 63-day return
 - 63-day change in the 10-year yield
@@ -49,6 +49,7 @@ What's not fine is a fit that changes every time you rerun it, or regimes that a
 - Standardizing, fitting and naming the regimes all use only those earlier days. The test year never touches its own GMM.
 - Each day's inputs only look backward: that day's close, and yields from the day before.
 - Regimes get sorted by average VIX on every refit, so "crisis" always means the same thing.
+- When the models pick their settings, they hold out the year before the test year. The regime columns for that held-out year come from the GMM fit before it, so the GMM hasn't seen those days either. That's why there's also a 2014 fit, for picking settings for 2015.
 - We also tried a one-time fixed fit and a rolling 5-year window. The fixed fit can't recognize new kinds of stress, and the rolling one keeps redefining what "stressed" means. So it's expanding.
 
 ## What this means for RF and AdaBoost

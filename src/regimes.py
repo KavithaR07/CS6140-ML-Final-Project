@@ -1,18 +1,23 @@
 """Market regimes from a Gaussian Mixture Model, refit once per test year.
 
 Inputs (one row per S&P 500 trading day, all known by that day's close):
-    gmm_log_vix           log of the VIX close (Yahoo)
+    gmm_log_vix           log of the previous day's VIX close (Yahoo). The VIX settles at
+                          4:15pm ET, after the stock close, so the same-day close isn't known yet.
     gmm_log_sp500_vol21   log of S&P 500 21-day realized volatility (annualized)
     gmm_sp500_ret63       S&P 500 63-day return
     gmm_yield10_chg63     63-day change in the 10-year yield (point-in-time FRED, as of the day before)
 The yield curve slope is left out: it drifts slowly with the rate cycle, so the GMM used it
 as a calendar (with it in, one of three regimes was just 2005-2007). It stays a predictor.
 
-For each test year Y (2015-2026):
+For each fit year Y (2014-2026):
     - standardize and fit on every day from late 2005 through December 31 of Y-1
     - sort the components by mean VIX, so regime 0 is always the calmest
     - write regime probabilities for every day through the end of Y
-The test year never touches its own fit. Models for year Y join only fit_year == Y.
+No fit ever sees its own year. Models for test year Y (2015-2026) use two fits:
+    - fit_year == Y-1 while picking settings, which is done by holding out year Y-1
+      (see shared.tuning_split), so the held-out days are new to the GMM too
+    - fit_year == Y for the final model and the test-year predictions
+The 2014 fit is only there for that first step in 2015.
 
 Main version: 3 regimes (calm, elevated, crisis). Check: 2 regimes (calm, stressed).
 Both were fixed before any results; see project notes.
@@ -35,6 +40,8 @@ from sklearn.metrics import silhouette_score
 from sklearn.mixture import GaussianMixture
 from sklearn.preprocessing import StandardScaler
 
+from build_modeling_table import previous_vix_close
+
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
 FRED_FINAL = ROOT / "data" / "processed" / "fred_final" / "fred_final.csv"
@@ -42,7 +49,7 @@ OUT = ROOT / "data" / "processed" / "regimes"
 RESULTS = ROOT / "results" / "regimes"
 
 INPUTS = ["gmm_log_vix", "gmm_log_sp500_vol21", "gmm_sp500_ret63", "gmm_yield10_chg63"]
-FIT_YEARS = range(2015, 2027)
+FIT_YEARS = range(2014, 2027)   # 2014 is only used to pick settings for 2015
 NAMES = {3: ["calm", "elevated", "crisis"], 2: ["calm", "stressed"]}
 N_INIT = 10          # restarts per fit; the best one is kept
 SEED = 0
@@ -51,14 +58,14 @@ SEED = 0
 def build_inputs():
     """The four GMM inputs on the S&P 500 calendar, from 2005."""
     spx = pd.read_csv(RAW / "prices" / "GSPC.csv", parse_dates=["date"]).set_index("date")["adj_close"]
-    vix = pd.read_csv(RAW / "prices" / "VIX.csv", parse_dates=["date"]).set_index("date")["close"]
+    vix = pd.read_csv(RAW / "prices" / "VIX.csv", parse_dates=["date"])
     fred = pd.read_csv(FRED_FINAL, parse_dates=["date"]).set_index("date")
     spx = spx[(spx.index >= "2004-01-01") & (spx.index <= fred.index.max())]
 
     log_ret = np.log(spx).diff()
     dgs10 = fred["DGS10"].reindex(spx.index)          # point in time: as of the day before
     x = pd.DataFrame({
-        "gmm_log_vix": np.log(vix.reindex(spx.index)),
+        "gmm_log_vix": np.log(previous_vix_close(spx.index, vix)),
         "gmm_log_sp500_vol21": np.log(log_ret.rolling(21).std() * np.sqrt(252)),
         "gmm_sp500_ret63": spx / spx.shift(63) - 1,
         "gmm_yield10_chg63": dgs10 - dgs10.shift(63),

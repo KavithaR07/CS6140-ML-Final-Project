@@ -3,15 +3,18 @@
 Every model (Ridge, Random Forest, AdaBoost) reads the same frozen datasets through these
 functions, so they all see the same rows, features and splits, and get scored the same way.
 
-    from shared import STOCKS, load_dataset, load_regimes, add_regimes, walk_forward, score_table
+    from shared import STOCKS, load_dataset, load_regimes, add_regimes, walk_forward, tuning_split, score_table
     from feature_sets import FEATURE_SETS, regime_versions, check_versions
 
     data = load_dataset("PEP")                     # one row per trading day, all frozen features
     regimes = load_regimes(3)                      # long table: fit_year, date, p_calm, p_elevated, p_crisis
     for year, train, test in walk_forward(data):
-        train = add_regimes(train, regimes, year)  # only needed for "+ regimes" versions
-        test = add_regimes(test, regimes, year)
-        ...fit on train[features], predict test[features]...
+        fit, check = tuning_split(train, year)     # pick settings: fit on `fit`, score on `check` (year - 1)
+        # regime versions only: the tuning step uses the GMM from the year before,
+        # the final model and the test year use this year's GMM
+        fit, check = add_regimes(fit, regimes, year - 1), add_regimes(check, regimes, year - 1)
+        train, test = add_regimes(train, regimes, year), add_regimes(test, regimes, year)
+        ...pick settings on fit/check, refit on train[features] with them, predict test[features]...
 
 Predictions files should have the columns in PREDICTION_COLUMNS. score_table() turns them
 into accuracy vs always-up with block-bootstrap intervals, per period.
@@ -78,6 +81,26 @@ def walk_forward(data):
         test = data[data["date"].dt.year == year]
         if not test.empty:
             yield year, train, test
+
+
+def tuning_split(train, year):
+    """Hold out the year before the test year for picking settings (alpha, tree depth, ...).
+
+    It's walk_forward one year back:
+      fit:   training rows whose label is known before Jan 1 of year - 1
+      check: training rows dated in year - 1
+    For regime versions, join both with the GMM from the year before:
+        add_regimes(fit, regimes, year - 1) and add_regimes(check, regimes, year - 1)
+    That GMM was fit on days before year - 1, so the held-out days are new to it, the same way
+    the test days are new to the test year's GMM. After picking settings, refit on the whole
+    training window with add_regimes(train, regimes, year) and predict the test year, as before.
+    """
+    start = pd.Timestamp(f"{year - 1}-01-01")
+    fit = train[train["target_date"] < start]
+    check = train[train["date"].dt.year == year - 1]
+    if fit.empty or check.empty:
+        raise RuntimeError(f"No rows to pick settings with for test year {year}")
+    return fit, check
 
 
 # ---------------------------------------------------------------- scoring

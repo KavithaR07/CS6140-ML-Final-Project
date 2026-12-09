@@ -11,9 +11,11 @@ Setup
                  1. clip each feature to its 1st-99th percentile
                  2. standardize (Ridge's penalty treats every coefficient the same, so units matter)
                  3. clip extreme training labels at 3 standard deviations
-                 4. pick the penalty strength (alpha) on the last 252 training days, fitting on the
-                    earlier rows whose labels are known before those days start, then refit on the
-                    whole window
+                 4. pick the penalty strength (alpha) with shared.tuning_split: fit on rows whose
+                    labels are known before Jan 1 of the year before the test year, score on that
+                    year, then refit on the whole window. Regime versions use the GMM from the year
+                    before for this step (it never saw the held-out year), and the test year's own
+                    GMM for the final fit and the test predictions.
     runs         1. all 10 frozen feature sets (feature_sets.FEATURE_SETS), base version
                  2. regimes, 3 (main): on V3 core and M3, the base version plus
                       + raw inputs        the four GMM inputs as plain features
@@ -32,7 +34,7 @@ Outputs (results/ridge/)
     predictions.csv    every test-day prediction, columns shared.PREDICTION_COLUMNS
     scores.csv         one row per stock x feature set x version x period
     comparisons.csv    each regime version minus base, per stock and period
-    fits.csv           one row per yearly fit: training rows, chosen alpha
+    fits.csv           one row per yearly fit: training rows, rows used to pick alpha, chosen alpha
     coefficients.csv   each yearly fit's coefficients (per standard deviation of the feature)
 
 Run from the repo root: python src/ridge_baseline.py
@@ -51,13 +53,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from feature_sets import (CHECK_BASE_SET, FEATURE_SETS, REGIME_BASE_SETS, REGIME_COLUMNS,  # noqa: E402
                           check_versions, regime_versions)
 from shared import (PERIODS, PREDICTION_COLUMNS, STOCKS, add_regimes, compare, load_dataset,  # noqa: E402
-                    load_regimes, score_table, walk_forward)
+                    load_regimes, score_table, tuning_split, walk_forward)
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "results" / "ridge"
 MODEL = "ridge"
 ALPHAS = np.logspace(-2, 7, 19)  # up to 1e7: at the top every coefficient is about zero (= predict the average)
-VALIDATION_DAYS = 252
 INTERACT_WITH = ["gap_overnight", "ret_days2to5"]
 
 # Kept for older scripts that import it (random_forest.py); the sets live in feature_sets.py.
@@ -116,39 +117,36 @@ def run_list():
 
 
 # ---------------------------------------------------------------- fitting
-def fit_one_year(train, features):
-    """Pick alpha on the last VALIDATION_DAYS training days, then refit on the whole window.
-
-    The rows used to fit during the alpha search must have labels known before the
-    validation days start (same target_date rule as the yearly split).
-    """
-    X, y = train[features].to_numpy(), train["ret_next"]
-    val_start = train["date"].iloc[-VALIDATION_DAYS]
-    inner = (train["target_date"] < val_start).to_numpy()
-    val = (train["date"] >= val_start).to_numpy()
-    errors = []
-    for a in ALPHAS:
-        m = make_model(a).fit(X[inner], clip_labels(y[inner]))
-        errors.append(np.mean((m.predict(X[val]) - y[val].to_numpy()) ** 2))
-    best = ALPHAS[int(np.argmin(errors))]
-    return make_model(best).fit(X, clip_labels(y)), best, int(inner.sum())
+def pick_alpha(fit, check, features):
+    """The alpha with the lowest squared error on the held-out year (see shared.tuning_split)."""
+    X_fit, y_fit = fit[features].to_numpy(), clip_labels(fit["ret_next"])
+    X_check, y_check = check[features].to_numpy(), check["ret_next"].to_numpy()
+    errors = [np.mean((make_model(a).fit(X_fit, y_fit).predict(X_check) - y_check) ** 2) for a in ALPHAS]
+    return ALPHAS[int(np.argmin(errors))]
 
 
 def run_one(data, regimes, feature_set, version, features, k, interact):
     preds, fits, coefs = [], [], []
     for year, train, test in walk_forward(data):
+        fit, check = tuning_split(train, year)
         if k is not None:
+            # picking alpha: the GMM from the year before, which never saw the held-out year
+            fit, check = add_regimes(fit, regimes[k], year - 1, k), add_regimes(check, regimes[k], year - 1, k)
+            # final model and test predictions: this year's GMM, as before
             train, test = add_regimes(train, regimes[k], year, k), add_regimes(test, regimes[k], year, k)
         if interact:
+            fit, check = add_interactions(fit, k), add_interactions(check, k)
             train, test = add_interactions(train, k), add_interactions(test, k)
         assert train["date"].is_monotonic_increasing and train["target_date"].max() < test["date"].min()
-        model, alpha, inner_rows = fit_one_year(train, features)
+        alpha = pick_alpha(fit, check, features)
+        model = make_model(alpha).fit(train[features].to_numpy(), clip_labels(train["ret_next"]))
         preds.append(pd.DataFrame({
             "date": test["date"].to_numpy(), "target_date": test["target_date"].to_numpy(),
             "actual_return": test["ret_next"].to_numpy(), "predicted_return": model.predict(test[features].to_numpy()),
             "train_mean": train["ret_next"].mean()}))
         fits.append({"test_year": year, "train_rows": len(train), "train_start": train["date"].min().date(),
-                     "train_end": train["date"].max().date(), "alpha_search_rows": inner_rows, "alpha": alpha})
+                     "train_end": train["date"].max().date(), "tuning_fit_rows": len(fit),
+                     "tuning_check_rows": len(check), "alpha": alpha})
         coefs.append(pd.DataFrame({"test_year": year, "feature": features,
                                    "coef": model.named_steps["ridge"].coef_, "alpha": alpha}))
     label = {"model": MODEL, "feature_set": feature_set, "version": version}

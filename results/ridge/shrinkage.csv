@@ -1,0 +1,55 @@
+ticker,model,feature_set,version,share_fits_alpha_at_top,median_abs_coef_regime_terms_bp,median_abs_coef_other_terms_bp
+BRK-B,ridge,M1 core + market macro,base,0.08333333333333333,,0.4649507135135334
+BRK-B,ridge,M2 core + rates and economy,base,0.25,,0.49074719334661465
+BRK-B,ridge,M3 core + all macro,+ raw inputs,0.08333333333333333,,0.3269405989690352
+BRK-B,ridge,M3 core + all macro,+ regimes,0.08333333333333333,0.4583716312754077,0.5080843086753748
+BRK-B,ridge,M3 core + all macro,+ regimes x moves,0.08333333333333333,0.5447478903975879,0.49570052840089773
+BRK-B,ridge,M3 core + all macro,base,0.08333333333333333,,0.6060592307826884
+BRK-B,ridge,S1 core + SEC,base,0.3333333333333333,,0.5499104430716764
+BRK-B,ridge,S2 core + all macro + SEC,base,0.08333333333333333,,0.43002897244948246
+BRK-B,ridge,V1 price moves,base,0.25,,1.2691361277889999
+BRK-B,ridge,V2 risk and position,base,0.3333333333333333,,0.37831927450499125
+BRK-B,ridge,V3 core,+ raw inputs,0.25,,0.4637554095911859
+BRK-B,ridge,V3 core,+ regimes,0.16666666666666666,0.8729612399501887,0.8733575319606299
+BRK-B,ridge,V3 core,+ regimes (2),0.25,0.5760508169275997,0.3761528272090907
+BRK-B,ridge,V3 core,+ regimes (2) x moves,0.25,0.717585259942725,0.7306773756114502
+BRK-B,ridge,V3 core,+ regimes x moves,0.25,0.6763120842062896,0.36777177325425314
+BRK-B,ridge,V3 core,base,0.25,,0.46038700143214284
+BRK-B,ridge,"V5 core, quarter trend instead of reversal",base,0.4166666666666667,,0.6119410142882622
+BRK-B,ridge,V7 all stock features,base,0.25,,0.2519173060499457
+PEP,ridge,M1 core + market macro,base,0.3333333333333333,,0.47611536589132175
+PEP,ridge,M2 core + rates and economy,base,0.5,,0.0018265275218513097
+PEP,ridge,M3 core + all macro,+ raw inputs,0.25,,0.2680253095828663
+PEP,ridge,M3 core + all macro,+ regimes,0.3333333333333333,0.14869711757682988,0.19601392740284088
+PEP,ridge,M3 core + all macro,+ regimes x moves,0.4166666666666667,0.05315726490533626,0.02922503021637418
+PEP,ridge,M3 core + all macro,base,0.3333333333333333,,0.21128693155738365
+PEP,ridge,S1 core + SEC,base,0.5833333333333334,,0.0005978601092800932
+PEP,ridge,S2 core + all macro + SEC,base,0.3333333333333333,,0.1354251412014325
+PEP,ridge,V1 price moves,base,0.16666666666666666,,2.3508199463845
+PEP,ridge,V2 risk and position,base,0.25,,0.29220681909234536
+PEP,ridge,V3 core,+ raw inputs,0.25,,0.2028450213575264
+PEP,ridge,V3 core,+ regimes,0.4166666666666667,0.05093779749067414,0.02712541010393006
+PEP,ridge,V3 core,+ regimes (2),0.5,0.1862199508833815,0.03273379886682774
+PEP,ridge,V3 core,+ regimes (2) x moves,0.5833333333333334,0.0014886471935100214,0.0008103541389983502
+PEP,ridge,V3 core,+ regimes x moves,0.6666666666666666,0.001504693058024832,0.0006845191135694177
+PEP,ridge,V3 core,base,0.5,,0.04967283186422796
+PEP,ridge,"V5 core, quarter trend instead of reversal",base,0.4166666666666667,,0.11119564878526983
+PEP,ridge,V7 all stock features,base,0.16666666666666666,,0.3556887027532883
+TSLA,ridge,M1 core + market macro,base,0.25,,1.0920062652345
+TSLA,ridge,M2 core + rates and economy,base,0.25,,1.2694717270025
+TSLA,ridge,M3 core + all macro,+ raw inputs,0.25,,0.4927207813522882
+TSLA,ridge,M3 core + all macro,+ regimes,0.25,0.9212396988320466,0.9208494921528798
+TSLA,ridge,M3 core + all macro,+ regimes x moves,0.3333333333333333,0.6768058842772131,0.946452835518293
+TSLA,ridge,M3 core + all macro,base,0.3333333333333333,,0.9187287462204785
+TSLA,ridge,S1 core + SEC,base,0.3333333333333333,,2.4945945051775
+TSLA,ridge,S2 core + all macro + SEC,base,0.3333333333333333,,0.5385999677484646
+TSLA,ridge,V1 price moves,base,0.5833333333333334,,0.0018243707260496567
+TSLA,ridge,V2 risk and position,base,0.25,,3.6591948724795
+TSLA,ridge,V3 core,+ raw inputs,0.16666666666666666,,1.6388306767305
+TSLA,ridge,V3 core,+ regimes,0.25,1.3420152520144444,1.5056454732470002
+TSLA,ridge,V3 core,+ regimes (2),0.25,1.6201899179311972,2.2807260758425
+TSLA,ridge,V3 core,+ regimes (2) x moves,0.3333333333333333,1.1960151074615,2.2943575958985
+TSLA,ridge,V3 core,+ regimes x moves,0.25,1.2101315211085,1.597313338067
+TSLA,ridge,V3 core,base,0.25,,2.1253723797750004
+TSLA,ridge,"V5 core, quarter trend instead of reversal",base,0.25,,1.579404558475
+TSLA,ridge,V7 all stock features,base,0.25,,1.5999646985770002
