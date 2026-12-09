@@ -181,3 +181,6 @@ cython_debug/
 .cursorindexingignore
 # Ridge predictions (16 MB); python src/ridge_baseline.py recreates them
 results/ridge/predictions.csv
+results/random_forest/predictions.csv
+results/adaboost/predictions.csv
+results/smoke/
