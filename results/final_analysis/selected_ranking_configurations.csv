@@ -1,0 +1,4 @@
+model,feature_set,version,period,total_days,valid_days,undefined_days,mean_spearman,spearman_lo,spearman_hi
+adaboost,M1 core + market macro,base,2015-2019 (compare),1257,1257,0,0.03420843277645187,0.0007955449482895784,0.07637231503579953
+random_forest,V1 price moves,base,2015-2019 (compare),1257,1257,0,0.05171042163882259,0.014319809069212411,0.08989657915672236
+ridge,V1 price moves,base,2015-2019 (compare),1257,1257,0,0.029832935560859187,-0.010342084327764518,0.0688245823389021
