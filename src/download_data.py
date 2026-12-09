@@ -35,7 +35,7 @@ STOCKS = {"BRK-B": 1067983, "PEP": 77476, "TSLA": 1318605}
 
 # Yahoo symbol: file name
 INDEXES = {"^GSPC": "GSPC",  # S&P 500
-           "^VIX": "VIX"}    # VIX close: a market quote known at the close, never revised
+           "^VIX": "VIX"}    # VIX close, never revised. It settles at 4:15pm ET, so the pipeline uses the previous day's
 
 FRED_SERIES = [
     "VIXCLS",      # VIX close

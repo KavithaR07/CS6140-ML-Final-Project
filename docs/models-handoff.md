@@ -5,7 +5,7 @@ Everything you need is on the `integration` branch. It has main, julian-dev and 
 ## What changed in the data
 
 - **FRED:** this is your ALFRED point-in-time file, now built on the S&P 500 calendar from 2005 instead of Tesla's from 2010. Values from 2010 on are identical to yours; it just goes back further, so the GMM has 2005-2009 to learn from. The script scans a 400-day window first, so it runs in under a minute.
-- **VIX:** comes from the Yahoo close (`data/raw/prices/VIX.csv`). It's a market quote known at the close, and it matches ALFRED's first-published VIX on 99% of days. ALFRED's VIX archive only starts in Nov 2010.
+- **VIX:** comes from the Yahoo close (`data/raw/prices/VIX.csv`). It matches ALFRED's first-published VIX on 99% of days, and ALFRED's VIX archive only starts in Nov 2010. Every VIX value is now the close from the day before. The VIX keeps updating until 4:15pm, 15 minutes after stocks close, so the same-day close wasn't fully known at 4pm. That covers `vix`, `vix_chg_5d`, `vix_minus_realized` and the GMM's VIX input. `check_shared_pipeline.py` checks it.
 - **Modeling tables:** `src/build_modeling_table.py` reads `fred_final.csv` now. The old fixed-delay code is gone, so there's one FRED pipeline.
 - **Removed features:**
   - `report_before_next_close` and `attention` (they used the next report's actual time, the grader's leakage point)
@@ -31,19 +31,25 @@ Rows start at BRK-B Mar 2010, PEP Feb 2010 and TSLA Feb 2012. The SEC fundamenta
 ## How to plug in
 
 ```python
-from shared import STOCKS, load_dataset, load_regimes, add_regimes, walk_forward, score_table, compare
+from shared import STOCKS, load_dataset, load_regimes, add_regimes, walk_forward, tuning_split, score_table, compare
 from feature_sets import FEATURE_SETS, regime_versions, check_versions, REGIME_BASE_SETS, CHECK_BASE_SET
 
 data = load_dataset("PEP")
 regimes = load_regimes(3)                     # load_regimes(2) for the check
 for year, train, test in walk_forward(data):
-    train = add_regimes(train, regimes, year)    # only for "+ regimes" versions
-    test = add_regimes(test, regimes, year)      # (pass k=2 for the check)
-    ...
+    fit, check = tuning_split(train, year)    # for picking settings: fit on `fit`, score on `check`
+    # only for "+ regimes" versions (pass k=2 for the check):
+    fit = add_regimes(fit, regimes, year - 1)         # picking settings: last year's GMM
+    check = add_regimes(check, regimes, year - 1)
+    train = add_regimes(train, regimes, year)         # final model and test: this year's GMM
+    test = add_regimes(test, regimes, year)
+    ...pick settings on fit/check, refit on train with them, predict test...
 ```
 
 - `walk_forward` gives the same yearly expanding split as before. It trains on rows whose label is known before Jan 1 of the test year, the same purge you used.
+- `tuning_split(train, year)` is the same split one year back, for picking settings. `check` is the year before the test year, and `fit` is every training row whose label is known before that year starts. It replaces the old "last 252 days" split.
 - `add_regimes(rows, regimes, year)` joins the GMM fitted for that year, which only saw earlier days.
+- While picking settings, use the GMM from `year - 1`. It was fit before the held-out year, so those days are new to it, the same way the test days are new to the test year's GMM. Then use `year` for the final model and the test predictions. This was your point about the inner window. There's now a 2014 fit so this works for 2015 too.
 
 ## What to run
 
@@ -53,7 +59,7 @@ For each model:
 2. **Regime comparison, 3 regimes:** on `V3 core` and `M3 core + all macro`, run three versions: base, + raw inputs, + regimes (`regime_versions(name)`).
 3. **Check, 2 regimes:** `V3 core`, base vs + regimes (`check_versions()`, with `load_regimes(2)` and `k=2` in `add_regimes`).
 
-Tune on the last year of each training window like you already do. Never tune on 2020-2026.
+Pick settings with `tuning_split` as above, for every version, so all three models tune the same way. Never tune on 2020-2026.
 
 Save predictions with the columns in `shared.PREDICTION_COLUMNS`:
 
@@ -71,7 +77,7 @@ Then:
 `src/ridge_baseline.py` now runs on this package, so you can use it as a reference:
 
 - Rows from `load_dataset()`, splits from `walk_forward()`, so training labels stop before Jan 1 of the test year.
-- The alpha search follows the same rule. The rows it fits on have labels known before the 252 validation days start.
+- Alpha is picked with `tuning_split()`, and regime versions use last year's GMM for that step.
 - All 10 frozen sets (S1 and S2 included), the regime versions on V3 and M3, and the 2-regime check on V3.
 - `score_table()` and `compare()` for the block-bootstrap intervals.
 
@@ -80,6 +86,8 @@ Ridge has two extra versions you don't need: `+ regimes x moves` and `+ regimes 
 Outputs are in `results/ridge/`: `scores.csv`, `comparisons.csv`, `fits.csv` (alpha per yearly fit) and `coefficients.csv`. `predictions.csv` isn't committed because it's 16 MB. `python src/ridge_baseline.py` recreates it in under 2 minutes.
 
 If you change the SEC set (Berkshire's profit margin), tell me and I'll rerun Ridge so all three models use the same sets.
+
+What the regimes did to Ridge is written up in `docs/regime-results-notes.md`. Short version: almost nothing. Once your predictions are saved with the columns above, `python src/regime_analysis.py <your predictions.csv>` gives the same breakdown by regime for your models.
 
 ## Yours to decide
 
@@ -91,5 +99,5 @@ If you change the SEC set (Berkshire's profit margin), tell me and I'll rerun Ri
 ## Good to know
 
 - **The crisis regime is small.** It's about 9% of training days in the 2015 fit and about 5% in the 2019-2020 fits.
-- **The crisis regime gets broader later.** As 2020 and 2022 enter the history, its average VIX drops from about 46 to about 31 in the 2022 and 2026 fits. Calm and elevated stay about the same in every fit. Worth a sentence in the report.
-- **Regime tables cover every day** from late 2005 through the end of each fit year, so they cover any training window.
+- **The crisis regime gets broader later.** As 2020 and 2022 enter the history, its average VIX drops from about 46 to about 32 in the 2022 and 2026 fits. Calm and elevated stay about the same in every fit. Worth a sentence in the report.
+- **Regime tables cover every day** from late 2005 through the end of each fit year (2014 to 2026), so they cover any training window.
