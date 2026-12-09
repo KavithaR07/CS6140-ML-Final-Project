@@ -20,13 +20,14 @@ from shared import (
     load_regimes,
     add_regimes,
     walk_forward,
+    tuning_split,
     score_table,
     compare
 )
 
+
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
-VALIDATION_DAYS = 252
 
 
 def clip_features(X_train, X_other):
@@ -91,25 +92,30 @@ def run_list():
 def fit_one_year(
     train,
     test,
+    inner_train,
+    val_data,
     features,
     make_model,
     parameter_grid
 ):
-    if len(train) <= VALIDATION_DAYS + 1:
-        raise ValueError(
-            "Insufficient training observations."
-        )
+    assert not inner_train.empty
+    assert not val_data.empty
 
-    val_start = train["date"].iloc[-VALIDATION_DAYS]
+    assert (
+        inner_train["target_date"].max()
+        < val_data["date"].min()
+    )
 
-    inner = train["target_date"] < val_start
-    validation = train["date"] >= val_start
+    assert (
+        train["target_date"].max()
+        < test["date"].min()
+    )
 
-    inner_train = train.loc[inner]
-    val_data = train.loc[validation]
-
-    assert inner_train["target_date"].max() < val_start
-    assert train["target_date"].max() < test["date"].min()
+    for frame in (train, test, inner_train, val_data):
+        if not np.isfinite(
+            frame[features].to_numpy(dtype=float)
+        ).all():
+            raise ValueError("Invalid feature values.")
 
     X_inner = inner_train[features].to_numpy(dtype=float)
     X_val = val_data[features].to_numpy(dtype=float)
@@ -144,6 +150,9 @@ def fit_one_year(
         if error < best_error:
             best_error = error
             best_params = params.copy()
+
+    if best_params is None:
+        raise ValueError("Hyperparameter tuning failed.")
 
     X_train = train[features].to_numpy(dtype=float)
     X_test = test[features].to_numpy(dtype=float)
@@ -195,7 +204,27 @@ def run_one(
         if smoke and year != 2015:
             continue
 
+        inner_train, val_data = tuning_split(
+            train,
+            year
+        )
+
         if k is not None:
+
+            inner_train = add_regimes(
+                inner_train,
+                regimes[k],
+                year - 1,
+                k
+            )
+
+            val_data = add_regimes(
+                val_data,
+                regimes[k],
+                year - 1,
+                k
+            )
+
             train = add_regimes(
                 train,
                 regimes[k],
@@ -212,30 +241,29 @@ def run_one(
 
         assert train["date"].is_monotonic_increasing
         assert test["date"].is_monotonic_increasing
+        assert inner_train["date"].is_monotonic_increasing
+        assert val_data["date"].is_monotonic_increasing
 
         assert (
             train["target_date"].max()
             < test["date"].min()
         )
 
-        if not np.isfinite(
-            train[features].to_numpy(dtype=float)
-        ).all():
-            raise ValueError(
-                "Invalid training feature values."
-            )
+        assert (
+            inner_train["target_date"].max()
+            < pd.Timestamp(f"{year - 1}-01-01")
+        )
 
-        if not np.isfinite(
-            test[features].to_numpy(dtype=float)
-        ).all():
-            raise ValueError(
-                "Invalid test feature values."
-            )
+        assert (
+            val_data["date"].dt.year == year - 1
+        ).all()
 
         model, predicted, params, mse, inner_rows = (
             fit_one_year(
                 train,
                 test,
+                inner_train,
+                val_data,
                 features,
                 make_model,
                 parameter_grid
@@ -265,6 +293,11 @@ def run_one(
             "train_start": train["date"].min(),
             "train_end": train["date"].max(),
             "inner_train_rows": inner_rows,
+            "tuning_fit_rows": inner_rows,
+            "tuning_check_rows": len(val_data),
+            "tuning_year": year - 1,
+            "tuning_gmm_year": year - 1 if k is not None else None,
+            "final_gmm_year": year if k is not None else None,
             "validation_mse": mse,
             **params
         })
