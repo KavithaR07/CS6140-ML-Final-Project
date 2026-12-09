@@ -2,7 +2,7 @@
 
 Saves to results/figures/:
     modeling_growth_log.png        growth of $1, log scale
-    modeling_macro_inputs.png      VIX, 10-year yield, curve slope, Baa spread, with stressed periods shaded
+    modeling_macro_inputs.png      VIX, 10-year yield, curve slope, breakeven inflation, with stressed periods shaded
     modeling_next_day_returns.png  distribution of next-day returns per stock
     modeling_autocorrelation.png   does today's move predict tomorrow's direction or size?
 """
@@ -76,12 +76,12 @@ plt.close(fig)
 
 # 2. Market and macro inputs, stressed periods shaded ------------------------
 m = tables["BRK-B"].set_index("date")
-stress = m["VIXCLS"] > 25
+stress = m["VIX"] > 25
 fig, axes = plt.subplots(2, 2, figsize=(10, 6.2), sharex=True)
-panels = [("VIXCLS", "VIX (market fear gauge)", None),
+panels = [("VIX", "VIX, close from the day before (market fear gauge)", None),
           ("DGS10", "10-year Treasury yield (%)", None),
           ("T10Y2Y", "Yield curve slope: 10-year minus 2-year (%)", 0),
-          ("BAA10Y", "Baa corporate bond spread over Treasuries (%)", None)]
+          ("T10YIE", "10-year breakeven inflation (%)", None)]
 for ax, (col, label, ref) in zip(axes.flat, panels):
     lo, hi = m[col].min(), m[col].max()
     ax.fill_between(m.index, lo, hi, where=stress, color=GRID, alpha=0.9, lw=0, step="mid")
@@ -91,7 +91,7 @@ for ax, (col, label, ref) in zip(axes.flat, panels):
     ax.set_title(label)
     ax.set_ylim(lo - 0.03 * (hi - lo), hi + 0.03 * (hi - lo))
 title(fig, "The market and macro inputs, 2009 to Oct 2026",
-      "Gray bands: days VIX closed above 25 (stressed market). Values as known at each day's close.")
+      "Gray bands: days the VIX was above 25 (stressed market). Values as known at each day's close.")
 fig.subplots_adjust(top=0.84, left=0.06, right=0.98, bottom=0.06, hspace=0.35, wspace=0.18)
 fig.savefig(FIGS / "modeling_macro_inputs.png", dpi=200)
 plt.close(fig)

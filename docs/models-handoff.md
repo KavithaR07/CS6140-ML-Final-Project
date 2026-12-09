@@ -1,5 +1,7 @@
 # Rerunning Random Forest and AdaBoost on the fixed data
 
+This was the handoff for rerunning Random Forest and AdaBoost on the shared pipeline. That's done now (`src/random_forest.py`, `src/adaboost.py`). `RUNNING.md` has how to run everything.
+
 Everything you need is on the `integration` branch. It has main, julian-dev and kavitha-dev merged. The two dev branches weren't changed.
 
 ## What changed in the data

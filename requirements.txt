@@ -1,9 +1,8 @@
-pandas
-numpy
-matplotlib
-seaborn
-scikit-learn
-yfinance
-requests
-fredapi
-jupyter
+# The exact versions the committed results came from. They install on Python 3.12 and 3.13.
+# Random Forest and AdaBoost can pick different settings on other versions, see RUNNING.md.
+numpy==2.1.2
+pandas==2.3.3
+scipy==1.16.3
+scikit-learn==1.10.0
+matplotlib==3.9.2
+requests==2.32.5

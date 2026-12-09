@@ -1,6 +1,6 @@
 # Data
 
-Raw data for the project. Everything in `raw/` is saved exactly the way the source gives it. Nothing has been cleaned, filled in, lined up by date or joined yet. That's the cleaning step.
+Everything in `raw/` is saved exactly the way the source gives it. Everything in `processed/` is built from `raw/` by the scripts in `src/`. `RUNNING.md` in the repo root has the run order.
 
 ## Rebuilding it
 
@@ -17,17 +17,7 @@ python src/download_data.py
 
 ## Running the pipeline
 
-From the repo root, in this order:
-
-```
-python src/download_data.py          # raw data (already in data/raw/, only rerun to refresh it)
-python src/build_modeling_table.py   # -> data/processed/modeling/<TICKER>.csv
-python src/eda_modeling_table.py     # EDA charts -> results/figures/modeling_*.png
-python src/feature_overlap_chart.py  # feature overlap charts -> results/figures/feature_overlap_*.png
-python src/ridge_baseline.py         # Ridge on the shared datasets -> results/ridge/*.csv
-```
-
-Needs pandas, numpy, matplotlib and scikit-learn (all in `requirements.txt`). The Ridge run takes under 2 minutes. `results/ridge/predictions.csv` (every test-day prediction, about 16 MB) isn't committed; the last step recreates it.
+See `RUNNING.md` in the repo root. `python run_all.py` rebuilds everything in `processed/` from `raw/` and then runs the models. The raw files are committed, so no downloads or API keys are needed.
 
 ### `processed/modeling/`
 
@@ -35,7 +25,9 @@ One table per stock, one row per trading day. Berkshire and Pepsi start 2008-01-
 
 - `open, high, low, close, adj_close, volume`, plus dividend-adjusted `adj_open, adj_high, adj_low` (open/high/low scaled by `adj_close / close`)
 - `sp500_close`
-- the 10 FRED series as known at that day's close. Each value only appears once it was released: VIX the same day, daily rates and the Baa spread the next day, oil 2 days, jobless claims 5, the dollar index 7.
+- `VIX`: the VIX close from the day before (Yahoo). The VIX settles at 4:15pm ET, after stocks close at 4:00, so the same-day value isn't known yet at the close.
+- 7 FRED series (`DGS10, DGS2, T10Y2Y, DFII10, T10YIE, DCOILWTICO, ICSA`) as they had actually been published by that day, from ALFRED's archive of first releases (`processed/fred_final/fred_final.csv`, built by `src/build_fred_point_in_time.py`).
+- `target_date`: the next trading day, the day `ret_next` is realized
 - labels: `ret_next` (next trading day's close-to-close return), `up_next` (1 if it went up), `ret_next_open_to_close` (side label)
 
 Features are built from these tables by `src/features.py`. Its catalog is the source of truth for every feature's group (what it captures) and role (in the pool, held out as a near-duplicate, or a new candidate).
@@ -49,7 +41,9 @@ raw/
     PEP.csv              PepsiCo, from 1972-06-01
     TSLA.csv             Tesla, from its IPO on 2010-06-29
     GSPC.csv             S&P 500 index, from 1927-12-30
-  fred/                market and macro series, one CSV per series (FRED)
+    VIX.csv              VIX index close
+  fred/                market and macro series, one CSV per series (FRED, latest revised values)
+  fred_vintages/       the same series as first published on each date (ALFRED), used by the pipeline
   sec/
     companyfacts/      every number each company has reported in its 10-Qs and 10-Ks (SEC EDGAR)
     submissions/       each company's filing history, used for earnings dates (SEC EDGAR)
@@ -65,18 +59,16 @@ There are three kinds of data here: unsupervised inputs for the GMM, labeled bas
 
 ### 1. Unsupervised: GMM regime inputs
 
-These are market-wide, so they're the same for every stock. The GMM clusters days into market regimes (calm, choppy, stressed and so on) using only these six inputs. The inputs stay fixed in every experiment. The GMM is fit on data from 2005 on, refit inside each walk-forward training window, and only sees data from before each test period. It picks 2 to 4 regimes by silhouette, stability across restarts, and whether each regime can be named.
+These are market-wide, so they're the same for every stock. The GMM clusters days into market regimes using only these four inputs. `docs/gmm-plan.md` has the reasoning.
 
 | GMM input | Built from | Note |
 |---|---|---|
-| VIX level | `fred/VIXCLS.csv` | as is |
-| S&P 500 volatility over the last 21 trading days | `prices/GSPC.csv` | std of daily returns |
+| VIX, logged | `prices/VIX.csv` | the close from the day before |
+| S&P 500 volatility over the last 21 trading days, logged | `prices/GSPC.csv` | std of daily returns |
 | S&P 500 return over the last 63 trading days | `prices/GSPC.csv` | |
-| Baa credit spread | `fred/BAA10Y.csv` | the level is fine, it stays in a steady range |
-| 10-year yield change over the last 63 trading days | `fred/DGS10.csv` | use the change, not the level, since rate levels jumped to a new range after 2022 |
-| Yield curve slope (10y minus 2y) | `fred/T10Y2Y.csv` | lowest was -0.19 in 2005-2021 but -1.08 after 2022, so the first deep inversion is new territory |
+| 10-year yield change over the last 63 trading days | ALFRED `DGS10` | the change, not the level, since rate levels jumped to a new range after 2022 |
 
-Standardize the inputs using each training window's data only. The output is a probability of each regime for every day. It isn't saved here yet; it comes out of the GMM step.
+`src/regimes.py` fits the GMM once a year. Fit year Y is trained on every day from late 2005 through Dec 31 of year Y-1, so it never sees year Y's days. There's one fit per year from 2014 to 2026 (2014 is only used to pick model settings for 2015). Inputs are standardized on the fit window only. 3 regimes is the main setup (calm, elevated, crisis) and 2 is the check. The daily regime probabilities are saved in `processed/regimes/regimes_k3.csv` and `regimes_k2.csv`.
 
 ### 2. Labeled base data: the three stocks
 

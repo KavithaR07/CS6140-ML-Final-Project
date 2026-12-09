@@ -72,13 +72,19 @@ Each observation will represent an individual company on a specific trading day,
 
 ## g. Repository Structure
 
-- `data/` — Collected and processed datasets.
-- `notebooks/` — Exploratory data analysis and ML experiments.
+- `data/` — Raw downloads and the processed datasets built from them.
 - `src/` — Python scripts for data processing and modeling.
 - `results/` — Model evaluation results, metrics, and visualizations.
-- `docs/` — Project proposal, methodology, and final report.
+- `docs/` — Methodology notes.
+- `run_all.py` — Runs the whole pipeline in order.
+- `RUNNING.md` — Setup, run order, outputs and dependencies.
 - `requirements.txt` — Python dependencies.
 
-## h. Current Project Status
+## h. Running the Project
 
-The GitHub repository structure and project documentation are being prepared. Dataset collection, feature engineering, model implementation, and evaluation are planned but have not yet been completed.
+```
+pip install -r requirements.txt
+python run_all.py
+```
+
+Everything runs from the data committed in `data/raw/`, with no internet or API keys. `RUNNING.md` has the details.

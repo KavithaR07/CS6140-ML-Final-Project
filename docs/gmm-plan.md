@@ -1,6 +1,6 @@
 # GMM plan
 
-Notes for Kavitha. This is what we're going with for the regimes and why. Nothing's built yet, this is the plan for after the data fixes.
+What we went with for the regimes and why. It's built in `src/regimes.py`.
 
 ## What the GMM is for
 
@@ -54,7 +54,7 @@ What's not fine is a fit that changes every time you rerun it, or regimes that a
 
 ## What this means for RF and AdaBoost
 
-- There'll be one table: fit year, date, regime probabilities. For test year Y, join only the rows from fit year Y. That covers both the training days and the test days for that year.
+- There's one table: fit year, date, regime probabilities. For test year Y, join only the rows from fit year Y. That covers both the training days and the test days for that year.
 - 3 regimes means 2 probability columns, since they add up to 1.
 - There are three versions per feature set:
   1. base
