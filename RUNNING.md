@@ -28,9 +28,9 @@ From the repo root:
 python run_all.py
 ```
 
-It took about 40 minutes on a 20-thread Windows laptop. Most of that is AdaBoost (about 20 minutes, it only uses one core), Random Forest (about 9) and the SEC step (about 5). It stops at the first step that fails.
+It takes about 45 minutes on a 20-thread Windows laptop. Most of that is AdaBoost (about 20 minutes, it only uses one core), Random Forest (about 9), the SEC step (about 5) and the regime-count sweep (about 3). It stops at the first step that fails.
 
-- `python run_all.py --skip-data` starts from the processed data that's already committed and only runs the models and analysis (about 33 minutes).
+- `python run_all.py --skip-data` starts from the processed data that's already committed and only runs the models and analysis (about 37 minutes).
 - `python run_all.py --only-analysis` rescores and redraws from saved predictions. It needs one run with the models first, since the prediction files aren't committed.
 
 ## The steps
@@ -45,12 +45,14 @@ It took about 40 minutes on a 20-thread Windows laptop. Most of that is AdaBoost
 | 6 | `src/check_shared_pipeline.py` | timing and leakage checks on steps 1-5 | prints only |
 | 7 | `src/eda_modeling_table.py` | EDA charts | `results/figures/modeling_*.png` |
 | 8 | `src/feature_overlap_chart.py` | feature overlap charts | `results/figures/feature_overlap_*.png` |
-| 9 | `src/ridge_baseline.py` | Ridge, yearly walk-forward 2015-2026 | `results/ridge/` |
-| 10 | `src/random_forest.py` | Random Forest, same splits (uses `src/ensemble_shared.py`) | `results/random_forest/` |
-| 11 | `src/adaboost.py` | AdaBoost, same splits (uses `src/ensemble_shared.py`) | `results/adaboost/` |
-| 12 | `src/regime_analysis.py <predictions.csv>` | accuracy inside each regime, run once per model | `by_regime*.csv`, `flips.csv` next to the predictions |
-| 13 | `src/final_model_analysis.py` | all three models side by side, picked on 2015-2019 and checked on 2020-2026 | `results/final_analysis/` |
-| 14 | `src/final_visualizations.py` | the 8 final figures | `results/figures/final/` |
+| 9 | `src/eda_stock_profiles.py` | stock profiles, autocorrelation, and reported numbers vs release-day moves (report Tables 1, 3 and 4) | `results/eda/` |
+| 10 | `src/ridge_baseline.py` | Ridge, yearly walk-forward 2015-2026 | `results/ridge/` |
+| 11 | `src/random_forest.py` | Random Forest, same splits (uses `src/ensemble_shared.py`) | `results/random_forest/` |
+| 12 | `src/adaboost.py` | AdaBoost, same splits (uses `src/ensemble_shared.py`) | `results/adaboost/` |
+| 13 | `src/cluster_count_sweep.py` | Ridge on the core set with 2 to 10 regimes, a sensitivity check (report Table D4) | `results/sensitivity/cluster_count/` |
+| 14 | `src/regime_analysis.py <predictions.csv>` | accuracy inside each regime, run once per model | `by_regime*.csv`, `flips.csv` next to the predictions |
+| 15 | `src/final_model_analysis.py` | all three models side by side, picked on 2015-2019 and checked on 2020-2026 | `results/final_analysis/` |
+| 16 | `src/final_visualizations.py` | the 8 final figures | `results/figures/final/` |
 
 Shared code: `src/shared.py` (loading, walk-forward splits, regime join, block-bootstrap scoring), `src/feature_sets.py` (the frozen feature sets), `src/features.py` (feature definitions).
 
@@ -59,13 +61,15 @@ Shared code: `src/shared.py` (loading, walk-forward splits, regime join, block-b
 - `results/final_analysis/`: every model and feature set scored, the cross-model comparisons, and the macro, SEC and GMM comparisons
 - `results/figures/final/`: the 8 final figures
 - `results/<model>/`: each model's scores, version comparisons, yearly fits and breakdown by regime
+- `results/eda/` and `results/sensitivity/cluster_count/`: the EDA tables and the regime-count check behind report Tables 1, 3, 4 and D4
 - `docs/regime-results-notes.md`: what the regimes did to Ridge
+- `docs/final_report.pdf`: the final report
 
 Periods: 2015-2019 is where settings and configurations get compared, 2020-2026 is the check. Every interval is a 95% moving-block bootstrap (20-day blocks, 2,000 resamples).
 
 ## Not committed
 
-`results/ridge/predictions.csv`, `results/random_forest/predictions.csv` and `results/adaboost/predictions.csv` (every test-day prediction, 16 to 18 MB each) are too big to commit. Steps 9-11 recreate them. Steps 12-14 need them.
+`results/ridge/predictions.csv`, `results/random_forest/predictions.csv` and `results/adaboost/predictions.csv` (every test-day prediction, 16 to 18 MB each) are too big to commit. Steps 10-12 recreate them. Steps 14-16 need them.
 
 ## Same numbers every time
 

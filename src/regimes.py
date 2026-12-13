@@ -51,6 +51,12 @@ RESULTS = ROOT / "results" / "regimes"
 INPUTS = ["gmm_log_vix", "gmm_log_sp500_vol21", "gmm_sp500_ret63", "gmm_yield10_chg63"]
 FIT_YEARS = range(2014, 2027)   # 2014 is only used to pick settings for 2015
 NAMES = {3: ["calm", "elevated", "crisis"], 2: ["calm", "stressed"]}
+
+
+def regime_names(k):
+    """Names for the main version and the check; other cluster counts (sensitivity check only)
+    are numbered from calmest to highest VIX: c1, c2, ..."""
+    return NAMES.get(k, [f"c{i + 1}" for i in range(k)])
 N_INIT = 10          # restarts per fit; the best one is kept
 SEED = 0
 
@@ -109,7 +115,7 @@ def k_check(x):
 
 def yearly_regimes(x, k):
     """Refit once per test year on earlier days only; probabilities through the end of that year."""
-    names = NAMES[k]
+    names = regime_names(k)
     tables, summary = [], []
     for year in FIT_YEARS:
         train = x[x.index < f"{year}-01-01"]
@@ -140,7 +146,7 @@ def yearly_regimes(x, k):
 
 def check_tables(table, x, k):
     """No fit sees its own year, every date through each fit year is covered, probabilities sum to 1."""
-    p_cols = [f"p_{n}" for n in NAMES[k]]
+    p_cols = [f"p_{n}" for n in regime_names(k)]
     assert np.allclose(table[p_cols].sum(axis=1), 1.0)
     assert not table.duplicated(["fit_year", "date"]).any()
     for year, part in table.groupby("fit_year"):

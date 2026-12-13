@@ -1,7 +1,7 @@
 """Run the whole project in order, from the raw files in data/raw to the final figures.
 
 From the repo root:
-    python run_all.py                 everything (about 20-30 minutes, most of it Random Forest and AdaBoost)
+    python run_all.py                 everything (about 45 minutes, most of it Random Forest and AdaBoost)
     python run_all.py --skip-data     start from the processed data that's already committed
     python run_all.py --only-analysis rescore and redraw from saved predictions (needs a full run first)
 
@@ -25,12 +25,14 @@ DATA = [
     ("Pipeline checks", ["src/check_shared_pipeline.py"]),
     ("EDA charts", ["src/eda_modeling_table.py"]),
     ("Feature overlap charts", ["src/feature_overlap_chart.py"]),
+    ("Stock profiles and reported numbers", ["src/eda_stock_profiles.py"]),
 ]
 
 MODELS = [
     ("Ridge", ["src/ridge_baseline.py"]),
     ("Random Forest", ["src/random_forest.py"]),
     ("AdaBoost", ["src/adaboost.py"]),
+    ("Regime-count sensitivity", ["src/cluster_count_sweep.py"]),
 ]
 
 ANALYSIS = [

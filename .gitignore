@@ -184,3 +184,6 @@ results/ridge/predictions.csv
 results/random_forest/predictions.csv
 results/adaboost/predictions.csv
 results/smoke/
+
+# Cluster-count sensitivity predictions; python src/cluster_count_sweep.py recreates them
+results/sensitivity/cluster_count/predictions.csv

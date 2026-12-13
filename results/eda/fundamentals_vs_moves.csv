@@ -1,0 +1,33 @@
+stock,stock move (market removed),reported number,quarters,rank_corr,lo_95,hi_95,beyond_noise
+BRK-B,release-day move,revenue growth,38,-0.0022978444031075606,-0.3363464195829063,0.32304480029142624,False
+BRK-B,release-day move,change in revenue growth,38,0.11915964547543496,-0.21150472803289933,0.4402751331938206,False
+BRK-B,release-day move,margin change vs a year ago,38,0.38001969580916944,0.04318280080780564,0.679295162160518,True
+BRK-B,release day + next day,change in revenue growth,38,0.22595469963891016,-0.10875296186133963,0.5328585047820027,False
+BRK-B,release day + next day,margin change vs a year ago,38,0.4253200568990043,0.09992297547524116,0.6919795910818973,True
+BRK-B,size of release-day move,size of change in revenue growth,38,-0.12638144217091585,-0.452020594990337,0.2290915137303865,False
+BRK-B,quarter's own move,revenue growth,38,-0.20582120582120578,-0.46658585221825905,0.11576065722159408,False
+BRK-B,quarter's own move,margin change vs a year ago,38,-0.20822847138636613,-0.5053522798780173,0.12331754402681257,False
+PEP,release-day move,revenue growth,38,-0.019148703359229673,-0.36803240099095663,0.3366299920592791,False
+PEP,release-day move,change in revenue growth,38,0.3410657621183937,0.0011781830165879398,0.6179627999657116,True
+PEP,release-day move,margin change vs a year ago,38,-0.2412736623262939,-0.5187268884210579,0.07084354456363902,False
+PEP,release day + next day,change in revenue growth,38,0.43254185359448516,0.13715193148996732,0.6782832889046523,True
+PEP,release day + next day,margin change vs a year ago,38,-0.13557281978334612,-0.4336217152574628,0.1840049879573496,False
+PEP,size of release-day move,size of change in revenue growth,38,0.16796148375095743,-0.17751996998482597,0.46191908753546407,False
+PEP,quarter's own move,revenue growth,38,-0.17999781157675893,-0.4677603312664065,0.14414565074999333,False
+PEP,quarter's own move,margin change vs a year ago,38,0.21851406061932377,-0.1111904134604554,0.5184491764601796,False
+TSLA,release-day move,revenue growth,34,-0.06921313980137508,-0.4486897769008962,0.33742143185650775,False
+TSLA,release-day move,change in revenue growth,33,0.23830213903743316,-0.1413854736458955,0.5915061107391918,False
+TSLA,release-day move,margin change vs a year ago,34,-0.041100076394194045,-0.4093971958033443,0.3289484270554485,False
+TSLA,release day + next day,change in revenue growth,33,0.22259358288770054,-0.16520951432903627,0.5753401646228792,False
+TSLA,release day + next day,margin change vs a year ago,34,-0.013292589763177995,-0.39350224270978096,0.35106690890220793,False
+TSLA,size of release-day move,size of change in revenue growth,33,0.22660427807486633,-0.1685602203143206,0.5882732606873429,False
+TSLA,quarter's own move,revenue growth,34,0.19052711993888463,-0.18609125111799127,0.5122301304411039,False
+TSLA,quarter's own move,margin change vs a year ago,34,0.19847211611917495,-0.15369509953203894,0.5315411942411747,False
+all three (ranked within stock),release-day move,revenue growth,110,-0.029002890368894033,-0.2286533739771904,0.1775981717058663,False
+all three (ranked within stock),release-day move,change in revenue growth,109,0.23402810766284787,0.041736935793408945,0.40911817167488695,True
+all three (ranked within stock),release-day move,margin change vs a year ago,110,0.0336337934175343,-0.17131085750298772,0.22892051987719844,False
+all three (ranked within stock),release day + next day,change in revenue growth,109,0.2979875102897829,0.11834251899729957,0.479336347890636,True
+all three (ranked within stock),release day + next day,margin change vs a year ago,110,0.09544530168507152,-0.10906444017624517,0.2847621212437999,False
+all three (ranked within stock),size of release-day move,size of change in revenue growth,109,0.08413759544177993,-0.10704310905369994,0.28375900341094207,False
+all three (ranked within stock),quarter's own move,revenue growth,110,-0.07541563143963817,-0.2540888447831126,0.10388102729647875,False
+all three (ranked within stock),quarter's own move,margin change vs a year ago,110,0.06431408975925615,-0.11891778299187075,0.2490973103898014,False
