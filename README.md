@@ -5,7 +5,8 @@
 **Course:** CS6140 – Machine Learning  
 **Semester:** Fall 2026  
 **University:** Northeastern University – Miami Campus  
-**Team Members:** Kavitha Raavi and Julian
+**Team Members:** Kavitha Raavi and Julian Mahe de Berdouare  
+**Final report:** [docs/final_report.pdf](docs/final_report.pdf)
 
 ---
 
@@ -45,13 +46,12 @@ The fourth research question is investigated indirectly through observed model b
 
 The experimental results indicate that additional financial information and greater model complexity do not consistently improve next-day stock prediction.
 
-- Macroeconomic indicators provided modest improvements in specific Berkshire Hathaway configurations, but their contribution varied across companies and model families.
-- GMM-derived market regimes captured meaningful differences in realized return magnitudes but did not consistently improve directional prediction.
-- Ridge Regression remained competitive with the more complex ensemble models.
-- AdaBoost achieved the highest selected directional accuracy for Berkshire Hathaway, while Ridge Regression performed best for Tesla.
-- All three selected PepsiCo configurations underperformed the always-up benchmark.
-- None of the nine selected model configurations demonstrated a strictly positive 95% confidence interval for directional improvement over the always-up benchmark.
-- SEC fundamental features did not provide consistent improvements in next-day prediction.
+- No selected model beat the always-up benchmark by more than noise on 2020-2026, and the three models could not be distinguished from each other.
+- Of 108 controlled feature comparisons (macro, GMM and SEC), 4 produced 95% intervals that exclude zero, about the 5 expected by chance alone, and none repeats across models or stocks.
+- GMM regimes separate quiet and volatile markets (Berkshire's average daily move rises from 0.66% in calm regimes to 1.71% in crisis regimes) but do not improve directional prediction. The result holds for 2 to 10 regimes.
+- All three models mostly predict a rise (73% to 95% of days on average), which is why their accuracy tracks the always-up benchmark.
+- Ridge Regression was as accurate as Random Forest and AdaBoost.
+- SEC fundamental features did not improve next-day prediction. Prices react to reported numbers on the release day itself, before a filing enters the data.
 - Cross-stock ranking correlations remained close to zero.
 
 These findings emphasize the importance of historical data alignment, appropriate benchmarks, and statistical reliability when evaluating financial machine learning models.
@@ -164,7 +164,7 @@ The reconstruction procedure:
 - Retains provenance information for validation.
 - Avoids relying exclusively on fixed publication-delay assumptions.
 
-Economic indicators with insufficient historical coverage or availability were excluded from the primary feature pool.
+The Baa credit spread and the trade-weighted dollar index were dropped because their ALFRED history was not usable, and oil was held out because its archive begins in April 2011. The VIX comes from Yahoo Finance, using the previous day's close because the VIX settles at 4:15 pm, after the stock close.
 
 ### 6.2 SEC Fundamental Preprocessing
 
@@ -179,6 +179,8 @@ The fundamental feature set includes:
 
 Financial observations become eligible after their filing dates rather than at the end of their accounting periods.
 
+Revenue growth and profit margin use fiscal-year figures from the annual 10-K, so they change once a year. Financial leverage uses the latest quarterly balance sheet, and days since filing resets at every 10-Q and 10-K.
+
 The preprocessing procedure addresses invalid records, duplicate observations, conflicting values, and differences in financial reporting conventions.
 
 ### 6.3 Temporal Leakage Prevention
@@ -188,7 +190,7 @@ The preprocessing procedure addresses invalid records, duplicate observations, c
 | Retrospectively revised economic observations | Point-in-time vintage reconstruction |
 | Financial statements used before publication | Filing-date-based alignment |
 | VIX closing-time differences | Previous available VIX close |
-| Future-dependent reporting information | Removal of problematic reporting and attention features |
+| Future-dependent reporting information | Removed `report_before_next_close` and the earnings-proximity part of `attention`; backward-looking report features were kept |
 | GMM information entering inner validation | Separate historical GMM fits |
 | Full-dataset preprocessing | Training-only clipping and scaling |
 | Targets crossing the development boundary | Exclusion from configuration selection |
@@ -218,6 +220,12 @@ The analysis examined normalized stock price trajectories, daily return behavior
 Tesla exhibited substantially higher volatility than the other assets, while Berkshire Hathaway demonstrated the strongest contemporaneous correlation with the S&P 500.
 
 These observations motivated the investigation of stock-specific models, macroeconomic indicators, market regime identification, and training procedures designed to reduce the influence of extreme observations.
+
+Further development-period checks (`src/eda_stock_profiles.py`, outputs in `results/eda/`) support the choice of stocks and features:
+
+- Berkshire Hathaway behaves like the market (beta 0.99, 67% of daily variance explained by the S&P 500), PepsiCo is the low-noise, defensive stock (beta 0.52), and Tesla is the high-noise, news-driven stock (beta 1.29, but only 13% of daily variance explained by the market).
+- The size of a daily move carries over to the next day (autocorrelation of absolute returns 0.12 to 0.25) while its direction barely does (−0.13 to 0.00), which makes regimes plausible as a risk measure and direction hard to predict.
+- Changes in reported quarterly numbers line up with the stock's move on the release day (rank correlation 0.30 pooled, 0.43 for PepsiCo), not with the level of the numbers or with the quarter as a whole.
 
 Development-period visualizations are available under:
 
@@ -461,7 +469,7 @@ The following results correspond to configurations selected using the developmen
 
 ![Selected model directional accuracy](results/figures/final/01_model_accuracy.png)
 
-AdaBoost achieved the highest selected directional accuracy for Berkshire Hathaway, while Ridge Regression performed best for Tesla.
+None of the selected models beat always-up by more than noise. Berkshire AdaBoost has the highest point estimate, but it predicts a rise on 97% of evaluation days, so its accuracy is close to the always-up benchmark. It was selected with a 2015-2019 edge of 4.77 points that fell to 0.47 in 2020-2026, which shows how picking the best of 15 configurations overstates a model.
 
 All selected PepsiCo models underperformed the always-up benchmark.
 
@@ -499,7 +507,7 @@ These results illustrate why directional accuracy above 50% does not necessarily
 
 ![Macroeconomic feature contribution](results/figures/final/03_macro_contribution.png)
 
-Macroeconomic indicators produced modest improvements in specific Berkshire Hathaway configurations.
+Two of 27 macro comparisons produced intervals that exclude zero, both for Berkshire Hathaway AdaBoost.
 
 For example, adding market macroeconomic features to the core AdaBoost configuration improved directional accuracy by approximately 1.11 percentage points.
 
@@ -523,7 +531,7 @@ This isolated improvement should be interpreted cautiously because of the number
 
 Corporate fundamental features did not provide consistent improvements in next-day directional prediction.
 
-One possible explanation is that financial statements describe relatively slow-changing company characteristics, whereas daily stock returns are strongly influenced by short-term market fluctuations.
+Prices react to changes in reported numbers on the release day itself, and the growth and margin features are fiscal-year figures that change once a year, so there is little left for a next-day model to use.
 
 Longer forecasting horizons may provide a more suitable setting for investigating the contribution of these features.
 
@@ -565,7 +573,11 @@ Across the 108 evaluation-period feature comparisons:
 - One produced a negative nominal confidence interval excluding zero.
 - The remaining comparisons did not establish a directional accuracy difference under the nominal confidence interval criterion.
 
-Because no multiple-comparison adjustment was applied, these isolated findings should not be interpreted as conclusive evidence of predictive superiority.
+With 108 comparisons at the 95% level, about 5 would exclude zero by chance alone, so 4 is consistent with chance. Because no multiple-comparison adjustment was applied, these isolated findings should not be interpreted as conclusive evidence of predictive superiority.
+
+### 11.10 Sensitivity: Number of Regimes
+
+Refitting the GMM with 2 to 10 components and rerunning Ridge on the core configuration (`src/cluster_count_sweep.py`, outputs in `results/sensitivity/cluster_count/`) gives 2020-2026 accuracy between 50.6% and 53.3% for every choice, and none of the 81 comparisons against the base configuration excludes zero. Only 2, 3, 4 and 7 components give stable fits across restarts.
 
 ---
 
@@ -602,10 +614,12 @@ CS6140-ML-Final-Project/
 │   ├── shared.py
 │   ├── ensemble_shared.py
 │   ├── eda_analysis.py
+│   ├── eda_stock_profiles.py
 │   ├── ridge_baseline.py
 │   ├── random_forest.py
 │   ├── adaboost.py
 │   ├── regime_analysis.py
+│   ├── cluster_count_sweep.py
 │   ├── check_prediction_alignment.py
 │   ├── final_model_analysis.py
 │   └── final_visualizations.py
@@ -616,11 +630,14 @@ CS6140-ML-Final-Project/
 │   ├── random_forest/
 │   ├── adaboost/
 │   ├── final_analysis/
+│   ├── eda/
+│   ├── sensitivity/
 │   └── figures/
 │       ├── development/
 │       └── final/
 │
 ├── docs/
+│   └── final_report.pdf
 ├── run_all.py
 ├── RUNNING.md
 ├── requirements.txt
@@ -637,11 +654,11 @@ The structure above highlights the principal components of the final experimenta
 
 ### 13.1 Prerequisites
 
-- Python.
+- Python 3.12 or 3.13 (see below for newer versions).
 - Git.
-- Internet access for initial data acquisition.
-- A FRED API key when downloading historical economic data.
-- Sufficient local storage for historical datasets and generated predictions.
+- About 250 MB of free space for the repository and the generated prediction files.
+
+No internet connection or API key is needed to reproduce the results: all raw data snapshots are committed under `data/raw/`. Internet access and a FRED API key are only needed to refresh the raw data (Section 14).
 
 Python 3.14.3 was used in the local environment for the final ensemble experiments and combined analysis. `requirements.txt` pins the package versions that reproduce every committed result; they install on Python 3.12 and 3.13. On Python 3.14 or newer, follow the alternative in `RUNNING.md`.
 
@@ -706,11 +723,11 @@ Random Forest and AdaBoost results depend on the scikit-learn version, so the pi
 
 The project obtains historical data from publicly accessible financial and economic data providers.
 
-Reproducing the reported numerical results requires the original historical data snapshots wherever possible. Newly downloaded observations may differ because of provider revisions, adjusted-price updates, archival coverage, or changes in corporate financial disclosures.
+The raw data snapshots behind every reported result are committed under `data/raw/`, so nothing needs to be downloaded to reproduce them. The sources below are only needed to refresh the data. Newly downloaded observations may differ because of provider revisions, adjusted-price updates, archival coverage, or changes in corporate financial disclosures.
 
 ### 14.1 Yahoo Finance
 
-Historical stock and market data are obtained using the `yfinance` Python library.
+Historical stock and market data are downloaded from Yahoo Finance by `src/download_data.py`, which uses only the Python standard library. The same script downloads the FRED series and the SEC files.
 
 The equity tickers are:
 
@@ -793,7 +810,7 @@ data/processed/fred_point_in_time/fred_point_in_time_combined.csv
 
 This dependency must be available when running the corresponding reconstruction and comparison procedure.
 
-When original historical data snapshots are not included in version control, they must be restored or reconstructed before executing the final modeling pipeline.
+All of these snapshots are committed, so the pipeline runs from them directly.
 
 A fresh download should not be assumed to reproduce the archived numerical results exactly.
 
@@ -801,7 +818,7 @@ A fresh download should not be assumed to reproduce the archived numerical resul
 
 ## 15. Reproducing the Final Experiments
 
-All commands should be executed from the repository root after installing dependencies and restoring the required historical inputs.
+All commands should be executed from the repository root after installing dependencies. `python run_all.py` runs the full pipeline in one command (Section 16).
 
 ### Step 1: Reconstruct Point-in-Time Economic Data
 
@@ -848,6 +865,7 @@ These scripts construct the shared complete-case modeling datasets and validate 
 
 ```bash
 python src/eda_analysis.py
+python src/eda_stock_profiles.py
 ```
 
 Development-period visualizations are generated under:
@@ -856,12 +874,15 @@ Development-period visualizations are generated under:
 results/figures/development/
 ```
 
+The stock-profile, autocorrelation and reported-numbers tables are written to `results/eda/`.
+
 ### Step 7: Train the Regression Models
 
 ```bash
 python src/ridge_baseline.py
 python src/random_forest.py
 python src/adaboost.py
+python src/cluster_count_sweep.py
 ```
 
 The scripts perform chronological hyperparameter selection, annual model refitting, and prediction generation.
@@ -872,6 +893,7 @@ Model outputs are stored under:
 results/ridge/
 results/random_forest/
 results/adaboost/
+results/sensitivity/cluster_count/
 ```
 
 ### Step 8: Generate Regime-Specific Analysis
@@ -938,9 +960,11 @@ python src/regimes.py
 python src/build_shared_dataset.py
 python src/check_shared_pipeline.py
 python src/eda_analysis.py
+python src/eda_stock_profiles.py
 python src/ridge_baseline.py
 python src/random_forest.py
 python src/adaboost.py
+python src/cluster_count_sweep.py
 python src/regime_analysis.py results/ridge/predictions.csv
 python src/regime_analysis.py results/random_forest/predictions.csv
 python src/regime_analysis.py results/adaboost/predictions.csv
@@ -1069,9 +1093,9 @@ Directional prediction accuracy should not be interpreted as evidence of profita
 
 This project investigated whether macroeconomic information, corporate fundamentals, and probabilistic market regimes improve next-day stock return prediction.
 
-The results suggest that market regimes capture meaningful differences in realized return magnitudes, but their contribution to directional prediction remains limited and inconsistent.
+The results suggest that market regimes capture meaningful differences in realized return magnitudes, but their contribution to directional prediction remains limited and inconsistent. This holds for 2 to 10 regimes.
 
-Macroeconomic features produced modest improvements in specific configurations, while corporate fundamentals did not demonstrate consistent short-term predictive benefits.
+Neither macroeconomic features nor corporate fundamentals produced reliable gains: across 108 controlled feature comparisons, the number of intervals excluding zero was about what chance alone would give.
 
 Ridge Regression remained competitive with Random Forest and AdaBoost, indicating that greater model complexity does not necessarily translate into improved financial prediction.
 
@@ -1096,38 +1120,15 @@ The project is intended for academic research and should not be interpreted as a
 
 ### Kavitha Raavi
 
-- Point-in-time FRED preprocessing and historical validation.
-- SEC fundamental feature preprocessing.
-- Development-period exploratory data analysis.
-- Random Forest implementation.
-- AdaBoost implementation.
-- Shared ensemble training and chronological hyperparameter tuning.
-- Ensemble model retraining following methodological corrections.
-- Cross-model prediction alignment validation.
-- Combined statistical analysis and model comparison.
-- Macroeconomic, GMM, and SEC contribution analysis.
-- Cross-stock ranking evaluation.
-- Development configuration-selection boundary correction.
-- Final evaluation visualizations.
+Repository setup and documentation; FRED vintage download and ALFRED point-in-time preprocessing with validation audits; SEC data cleaning and fundamental features; development-period EDA; Random Forest and AdaBoost, including the shared ensemble tuning code; prediction alignment checks; the combined cross-model analysis, cross-stock ranking and some figures; the selection-boundary correction; the first report draft and the final README.
 
-### Julian
+### Julian Mahe de Berdouare
 
-- Historical data collection and integration.
-- Shared modeling dataset construction.
-- Stock-specific feature engineering.
-- Experimental feature configuration design.
-- Gaussian Mixture Model implementation.
-- Ridge Regression implementation.
-- Shared walk-forward validation and evaluation utilities.
-- Regime-specific performance analysis.
-- Historical GMM fitting corrections.
-- VIX availability correction.
-- Project execution and integration.
+Raw data collection (prices, FRED and SEC); modeling tables, feature catalog and the frozen feature sets; extending the point-in-time FRED build to the S&P 500 calendar from 2005; the shared dataset, walk-forward, tuning and block-bootstrap scoring code; GMM regimes; Ridge baseline; regime analysis and the regime-count sensitivity check; the leakage fixes for report-timing features, VIX timing and GMM tuning; some figures; end-to-end integration and reproducibility; the final report draft.
 
 ### Shared Contributions
 
-Both team members contributed to research design, methodological decisions, historical information availability review, feature configuration development, temporal leakage prevention, model integration, performance evaluation, interpretation of experimental findings, Final research documentation and presentation preparation
- and preparation of the final research deliverables.
+Both team members contributed to research design, methodological decisions, historical information availability review, feature configuration development, temporal leakage prevention, model integration, performance evaluation, interpretation of experimental findings, and preparation of the final report and presentation.
 
 The final contributions reflect the implemented project rather than the preliminary division of responsibilities described in the original proposal.
 
@@ -1149,6 +1150,9 @@ Representative development commits include:
 | `7442f7d` | Historical GMM validation alignment |
 | `f6e1144` | Retrained Random Forest and AdaBoost results |
 | `4b29ece` | Final statistical analysis, model comparisons and visualizations |
+| `2af8ad5` | End-to-end run script, pinned versions and run guide |
+| `ef410f2` | Final README merged into the integration branch |
+| `b71b696` | Final report, regime-count sensitivity check and development-period stock profiles |
 
 The commit history documents the evolution of the research pipeline and the methodological corrections introduced throughout development.
 
@@ -1174,9 +1178,7 @@ Reproducibility is supported through:
 - Structured experimental outputs.
 - Git-based version control and collaborative development.
 
-The documented execution sequence supports reproduction of the experimental analysis when the required historical data snapshots and compatible Python dependencies are available.
-
-Minor numerical differences may arise from dependency versions, computational environments, or subsequent revisions to externally sourced financial and economic data. Using the original historical data snapshots is therefore recommended when reproducing the reported results.
+`python run_all.py` runs the full pipeline from the committed raw data to the final figures in about 45 minutes, with no internet connection or API key. A run from a fresh clone with the versions pinned in `requirements.txt` rebuilt every processed data file byte for byte and matched every committed result file to within 1e-16. Random Forest and AdaBoost results depend on the scikit-learn version, which is why the versions are pinned; `RUNNING.md` explains this and gives an alternative for Python 3.14 and newer.
 
 ---
 
@@ -1188,11 +1190,15 @@ Minor numerical differences may arise from dependency versions, computational en
 
 3. Drucker, H. (1997). Improving regressors using boosting techniques. *Proceedings of the Fourteenth International Conference on Machine Learning*, 107–115.
 
-4. Hoerl, A. E., & Kennard, R. W. (1970). Ridge regression: Biased estimation for nonorthogonal problems. *Technometrics, 12*(1), 55–67.
+4. Freund, Y., & Schapire, R. E. (1997). A decision-theoretic generalization of on-line learning and an application to boosting. *Journal of Computer and System Sciences, 55*(1), 119–139.
 
-5. Künsch, H. R. (1989). The jackknife and the bootstrap for general stationary observations. *The Annals of Statistics, 17*(3), 1217–1241.
+5. Hoerl, A. E., & Kennard, R. W. (1970). Ridge regression: Biased estimation for nonorthogonal problems. *Technometrics, 12*(1), 55–67.
 
-6. Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research, 12*, 2825–2830.
+6. Künsch, H. R. (1989). The jackknife and the bootstrap for general stationary observations. *The Annals of Statistics, 17*(3), 1217–1241.
+
+7. Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research, 12*, 2825–2830.
+
+8. Rousseeuw, P. J. (1987). Silhouettes: A graphical aid to the interpretation and validation of cluster analysis. *Journal of Computational and Applied Mathematics, 20*, 53–65.
 
 ### Data Resources
 
@@ -1200,6 +1206,7 @@ Minor numerical differences may arise from dependency versions, computational en
 - Archival Federal Reserve Economic Data (ALFRED): https://alfred.stlouisfed.org/
 - SEC EDGAR: https://www.sec.gov/edgar
 - Yahoo Finance: https://finance.yahoo.com/
+- Cboe Volatility Index (VIX): https://www.cboe.com/tradable_products/vix/
 
 ### Software Resources
 
@@ -1208,8 +1215,6 @@ Minor numerical differences may arise from dependency versions, computational en
 - SciPy: https://scipy.org/
 - scikit-learn: https://scikit-learn.org/
 - Matplotlib: https://matplotlib.org/
-- seaborn: https://seaborn.pydata.org/
-- yfinance: https://github.com/ranaroussi/yfinance
 
 ---
 
