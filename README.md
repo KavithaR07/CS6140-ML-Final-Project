@@ -223,6 +223,7 @@ These observations motivated the investigation of stock-specific models, macroec
 
 Further development-period checks (`src/eda_stock_profiles.py`, outputs in `results/eda/`) support the choice of stocks and features:
 
+- A screen of twelve candidate stocks on 2010-2019 data (`src/eda_stock_screen.py`, report Figure 10) shows why these three: Berkshire follows the market far more than any other candidate, PepsiCo is a quiet staple whose biggest own moves cluster on earnings days, and Tesla follows the market least and moves most on other news.
 - Berkshire Hathaway behaves like the market (beta 0.99, 67% of daily variance explained by the S&P 500), PepsiCo is the low-noise, defensive stock (beta 0.52), and Tesla is the high-noise, news-driven stock (beta 1.29, but only 13% of daily variance explained by the market).
 - The size of a daily move carries over to the next day (autocorrelation of absolute returns 0.12 to 0.25) while its direction barely does (−0.13 to 0.00), which makes regimes plausible as a risk measure and direction hard to predict.
 - Changes in reported quarterly numbers line up with the stock's move on the release day (rank correlation 0.30 pooled, 0.43 for PepsiCo), not with the level of the numbers or with the quarter as a whole.
@@ -231,6 +232,7 @@ Development-period visualizations are available under:
 
 ```text
 results/figures/development/
+results/figures/eda/
 ```
 
 ---
@@ -615,6 +617,8 @@ CS6140-ML-Final-Project/
 │   ├── ensemble_shared.py
 │   ├── eda_analysis.py
 │   ├── eda_stock_profiles.py
+│   ├── eda_stock_screen.py
+│   ├── eda_development_figures.py
 │   ├── ridge_baseline.py
 │   ├── random_forest.py
 │   ├── adaboost.py
@@ -866,6 +870,8 @@ These scripts construct the shared complete-case modeling datasets and validate 
 ```bash
 python src/eda_analysis.py
 python src/eda_stock_profiles.py
+python src/eda_stock_screen.py
+python src/eda_development_figures.py
 ```
 
 Development-period visualizations are generated under:
@@ -961,6 +967,8 @@ python src/build_shared_dataset.py
 python src/check_shared_pipeline.py
 python src/eda_analysis.py
 python src/eda_stock_profiles.py
+python src/eda_stock_screen.py
+python src/eda_development_figures.py
 python src/ridge_baseline.py
 python src/random_forest.py
 python src/adaboost.py

@@ -46,6 +46,8 @@ It takes about 45 minutes on a 20-thread Windows laptop. Most of that is AdaBoos
 | 7 | `src/eda_modeling_table.py` | EDA charts | `results/figures/modeling_*.png` |
 | 8 | `src/feature_overlap_chart.py` | feature overlap charts | `results/figures/feature_overlap_*.png` |
 | 9 | `src/eda_stock_profiles.py` | stock profiles, autocorrelation, and reported numbers vs release-day moves (report Tables 1, 3 and 4) | `results/eda/` |
+| 9b | `src/eda_stock_screen.py` | the twelve-stock screen behind the choice of stocks, 2010-2019 (report Figure 10) | `results/eda/stock_screen.csv`, `results/figures/eda/stock_screen.png` |
+| 9c | `src/eda_development_figures.py` | next-day returns and macro inputs on development data only (report Figures 11 and 12) | `results/figures/eda/development_*.png` |
 | 10 | `src/ridge_baseline.py` | Ridge, yearly walk-forward 2015-2026 | `results/ridge/` |
 | 11 | `src/random_forest.py` | Random Forest, same splits (uses `src/ensemble_shared.py`) | `results/random_forest/` |
 | 12 | `src/adaboost.py` | AdaBoost, same splits (uses `src/ensemble_shared.py`) | `results/adaboost/` |
@@ -110,6 +112,7 @@ Downloads, audits, and earlier cleaning steps from before the shared pipeline. N
 | Scripts | What they were | Still run? |
 |---|---|---|
 | `download_data.py` | downloads prices, FRED and SEC into `data/raw/` | needs internet, see above |
+| `download_screen_data.py` | downloads 2010-2019 prices and earnings filing dates for the twelve screened stocks into `data/raw/screen/` | needs internet |
 | `check_fred_vintages.py`, `download_fred_vintages.py`, `verify_fred_historical_snapshots.py` | ALFRED coverage check, download and spot checks against the FRED API | need `FRED_API_KEY` and internet |
 | `clean_fred_vintages.py`, `validate_fred_vintages.py`, `audit_fred_freshness.py` | checks on the ALFRED files | yes |
 | `preprocess_data.py`, `align_fred_data.py`, `fix_fred_duplicates.py`, `validate_fred_cleaned.py` | the first FRED cleaning, with fixed release delays. Replaced by step 1 | yes |
