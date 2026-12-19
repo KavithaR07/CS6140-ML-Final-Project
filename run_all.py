@@ -26,6 +26,8 @@ DATA = [
     ("EDA charts", ["src/eda_modeling_table.py"]),
     ("Feature overlap charts", ["src/feature_overlap_chart.py"]),
     ("Stock profiles and reported numbers", ["src/eda_stock_profiles.py"]),
+    ("Stock screen", ["src/eda_stock_screen.py"]),
+    ("Development-period EDA charts", ["src/eda_development_figures.py"]),
 ]
 
 MODELS = [
